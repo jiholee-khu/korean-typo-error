@@ -1,0 +1,11 @@
+model_name: klue/roberta-base
+model_type: encoder
+output_dir: outputs/klue_roberta_base
+category_ids: [1, 2, 3, 4, 5]
+batch_size: 8
+max_samples_per_category: null
+context_mode: sentence
+representation_types:
+  - span_mean
+  - span_last
+  - post_span

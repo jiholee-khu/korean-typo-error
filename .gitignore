@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.parquet
+layerwise_gaps.csv
+data/
+datasets/
+*.log
+logs/
+wandb/
+.claude/
+.DS_Store
