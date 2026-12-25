@@ -37,9 +37,19 @@ for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen
   [ -f "outputs/lexicality/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --out_dir "outputs/lexicality/$2"
 done
 
+# 후속 3: 영어 (PLAN.md 참고). 후속 2와 같은 모델 4개
+[ -f data/stimuli_english.jsonl ] || python -m src.build_english
+for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
+         "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
+  set -- $m
+  [ -f "outputs/english/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_english.jsonl --lens \
+    --conds clean nonword1 neighbor unrelated unrel_typo neighbor_split unrelated_split --out_dir "outputs/english/$2"
+done
+
 python -m src.analyze
 python -m src.explore
 python -m src.analyze_tense
 python -m src.analyze_lexicality
 python -m src.posthoc_lexicality
+python -m src.analyze_english
 echo "[$(date +%T)] done"

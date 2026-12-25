@@ -26,11 +26,10 @@ class Semantics:
         return [(str(self.words[i]), round(float(s[i]), 2)) for i in np.argsort(-s)[1:k + 1]]
 
 
-def texts(n_chars, seed):
+def texts(n_chars, seed, shard="20231101.ko/train-00000-of-00003.parquet"):
     import pyarrow.parquet as pq
     from huggingface_hub import hf_hub_download
-    d = pq.read_table(hf_hub_download("wikimedia/wikipedia", "20231101.ko/train-00000-of-00003.parquet",
-                                      repo_type="dataset"), columns=["text"])["text"]
+    d = pq.read_table(hf_hub_download("wikimedia/wikipedia", shard, repo_type="dataset"), columns=["text"])["text"]
     n = 0
     for i in np.random.default_rng(seed).permutation(len(d)):
         t = d[int(i)].as_py()[:4000]
@@ -42,26 +41,10 @@ def texts(n_chars, seed):
             return
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--n_chars", type=float, default=1e8)
-    ap.add_argument("--window", type=int, default=5)
-    ap.add_argument("--min_count", type=int, default=30)
-    ap.add_argument("--dim", type=int, default=300)
-    ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", default="data/semantics.npz")
-    a = ap.parse_args()
+def fit(ids, docs, words, a):
+    """단어 ID열(ids)과 문서 번호(docs) → PPMI-SVD 벡터를 a.out에 저장"""
     import scipy.sparse as sp
-    from kiwipiepy import Kiwi
     from sklearn.utils.extmath import randomized_svd
-    kiwi = Kiwi(num_workers=os.cpu_count())
-    vocab, ids, docs = {}, [], []
-    for k, toks in enumerate(kiwi.tokenize(texts(a.n_chars, a.seed))):
-        for t in toks:
-            if t.tag in KEEP:
-                ids.append(vocab.setdefault(t.form + ("" if t.tag[0] == "N" else "/" + t.tag), len(vocab)))
-                docs.append(k)
-    ids, docs = np.asarray(ids, np.int32), np.asarray(docs, np.int32)
     cnt = np.bincount(ids)
     keep = np.flatnonzero(cnt >= a.min_count)
     remap = np.full(len(cnt), -1, np.int32)
@@ -81,9 +64,29 @@ def main():
     U, S, _ = randomized_svd(M, a.dim, random_state=a.seed)
     X = U * np.sqrt(S)
     X /= np.linalg.norm(X, axis=1, keepdims=True) + 1e-9
-    inv = np.array(list(vocab))
-    np.savez_compressed(a.out, words=inv[keep], vecs=X.astype(np.float32), freq=cnt[keep])
+    np.savez_compressed(a.out, words=words[keep], vecs=X.astype(np.float32), freq=cnt[keep])
     print("tokens", len(ids), "vocab", V)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n_chars", type=float, default=1e8)
+    ap.add_argument("--window", type=int, default=5)
+    ap.add_argument("--min_count", type=int, default=30)
+    ap.add_argument("--dim", type=int, default=300)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--out", default="data/semantics.npz")
+    a = ap.parse_args()
+    from kiwipiepy import Kiwi
+    kiwi = Kiwi(num_workers=os.cpu_count())
+    vocab, ids, docs = {}, [], []
+    for k, toks in enumerate(kiwi.tokenize(texts(a.n_chars, a.seed))):
+        for t in toks:
+            if t.tag in KEEP:
+                ids.append(vocab.setdefault(t.form + ("" if t.tag[0] == "N" else "/" + t.tag), len(vocab)))
+                docs.append(k)
+    ids, docs = np.asarray(ids, np.int32), np.asarray(docs, np.int32)
+    fit(ids, docs, np.array(list(vocab)), a)
     s = Semantics(a.out)
     for w in ("의사", "학교", "음악", "국방", "적자", "창업자"):
         if w in s.ix:
