@@ -13,7 +13,7 @@ from .model_utils import load_items
 
 NAMES = {"qwen3_0_6b": "Qwen3-0.6B", "qwen3_1_7b": "Qwen3-1.7B", "kanana_2_1b": "Kanana-1.5-2.1B",
          "klue_roberta_base": "KLUE-RoBERTa (encoder)"}
-C = {"phono": "#257de0", "phono_ctrl": "#f47230", "nonword1": "#00b894", "neighbor": "#f2a600"}
+C = {"phono": "#257de0", "phono_ctrl": "#f47230", "nonword1": "#00b894", "neighbor": "#f2a600", "unrelated": "#8a8a8a"}
 LABEL = {"resplit": "Clean, re-tokenized", "phono": "Phonetic spelling", "phono_ctrl": "Random jamo (matched to phonetic)",
          "nonword1": "Non-word, 1 jamo", "neighbor": "Real word, 1 jamo", "keyb": "Adjacent key, 1 jamo",
          "split": "Jamo split", "unrelated": "Unrelated word", "unrel_typo": "Typo of unrelated word"}
@@ -43,7 +43,8 @@ def fig_recovery(root, plots):
         ax.plot(d.recovery, y, "o", ms=6, color=C["phono"], mec="white", mew=1)
         for yy, (_, r) in zip(y, d.iterrows()):
             ax.annotate(f"{r.recovery:.2f}", (r.recovery, yy), xytext=(0, 6), textcoords="offset points",
-                        ha="center", fontsize=7, color=INK)
+                        ha="center", fontsize=7, color=INK,
+                        bbox={"fc": "white", "ec": "none", "pad": .6})
         ax.set_yticks(y, [LABEL[o] for o in order])
         ax.set_ylim(-.6, len(order) - .3)
         ax.set_title(NAMES[m])
@@ -95,7 +96,7 @@ def fig_layers(t, col, ylabel, path, conds):
         grid(ax, "y")
     axes[0, 0].set_ylabel(ylabel)
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=len(conds), frameon=False, bbox_to_anchor=(.5, -.12), fontsize=8)
+    fig.legend(h, l, loc="lower center", ncol=len(conds), frameon=False, bbox_to_anchor=(.5, -.19), fontsize=8)
     fig.savefig(path)
     plt.close(fig)
 
@@ -132,7 +133,7 @@ def patching(root, plots, rng):
         grid(ax, "y")
     axes[0, 0].set_ylabel("Restoration (1 = clean)")
     h, l = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.5, -.12), fontsize=8)
+    fig.legend(h, l, loc="lower center", ncol=2, frameon=False, bbox_to_anchor=(.5, -.19), fontsize=8)
     fig.savefig(f"{plots}/fig4_patching.png")
     plt.close(fig)
     return t
@@ -174,6 +175,14 @@ def h3_breakdown(root, stimuli, rng):
             if len(idx) >= 10:
                 rows.append({"model": m, "subset": g,
                              **paired(K.loc[idx, "phono"].to_numpy(), K.loc[idx, "phono_ctrl"].to_numpy(), rng)})
+        # 전체 단어를 쓰되 토큰 수 차이를 회귀로 보정 (절편 = 토큰 수가 같을 때의 차이)
+        y, x = (K.phono - K.phono_ctrl).to_numpy(), (T.phono - T.phono_ctrl).to_numpy(float)
+        n, sy, sx, sxy, sxx = boot(np.c_[np.ones(len(x)), y, x, x * y, x * x], rng).T
+        slope = (sxy / n - sx * sy / n**2) / (sxx / n - (sx / n)**2)
+        bs = sy / n - slope * sx / n
+        rows.append({"model": m, "subset": "token count regressed out", "diff": np.polyfit(x, y, 1)[1],
+                     "lo": np.percentile(bs, 2.5), "hi": np.percentile(bs, 97.5),
+                     "p": min(1, 2 * min((np.sum(bs <= 0) + 1), (np.sum(bs >= 0) + 1)) / (B + 1)), "n": len(y)})
     t = pd.DataFrame(rows)
     t.to_csv(f"{root}/h3_breakdown.csv", index=False, float_format="%.4g")
     return t
@@ -199,6 +208,14 @@ def lexicality_did(root, rng):
             r = paired(bn, br, rng)
             rows.append({"model": m, "metric": met, "benefit_nonword": bn.mean(), "benefit_real": br.mean(),
                          "did": r["diff"], "lo": r["lo"], "hi": r["hi"], "p": r["p"], "n": r["n"]})
+            # 차이(가산) 척도는 KL의 전체 크기에 좌우되므로 비율 척도로도 본다: 각 그룹의 1 - KL(겹침)/KL(무관)
+            X = K[["nonword1", "unrel_typo", "neighbor", "unrelated"]].to_numpy()
+            f = lambda s: (1 - s[..., 0] / s[..., 1], 1 - s[..., 2] / s[..., 3])
+            (rn, rr), (bn_, br_) = f(X.sum(0)), f(boot(X, rng))
+            dd = bn_ - br_
+            rows.append({"model": m, "metric": met + "_ratio", "benefit_nonword": rn, "benefit_real": rr, "did": rn - rr,
+                         "lo": np.percentile(dd, 2.5), "hi": np.percentile(dd, 97.5),
+                         "p": min(1, 2 * min((np.sum(dd <= 0) + 1), (np.sum(dd >= 0) + 1)) / (B + 1)), "n": len(X)})
     t = pd.DataFrame(rows)
     t.to_csv(f"{root}/lexicality_did.csv", index=False, float_format="%.4g")
     return t
@@ -237,7 +254,8 @@ def main():
     if len(t):
         fig_layers(t, "hit", "Identified as the original word", f"{plots}/fig2_identification.png",
                    ["phono", "phono_ctrl", "nonword1", "neighbor"])
-        fig_layers(t, "gap_raw", "Raw cosine gap to clean", f"{plots}/fig3_raw_gap.png", ["nonword1", "neighbor"])
+        fig_layers(t, "gap_raw", "Raw cosine gap to clean", f"{plots}/fig3_raw_gap.png",
+                   ["nonword1", "neighbor", "unrelated"])
     patching(a.root, plots, rng)
     gap_vs_kl(a.root)
     print(h3_breakdown(a.root, a.stimuli, rng).round(4).to_string(index=False))
