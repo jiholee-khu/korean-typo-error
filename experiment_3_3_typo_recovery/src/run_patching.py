@@ -15,7 +15,7 @@ from tqdm import tqdm
 
 from .model_utils import load, load_items, run_tails, sentence_inputs
 
-CONDS = ["phono", "phono_ctrl", "nonword1", "neighbor"]
+CONDS = ["nonword1", "neighbor"]
 
 
 @torch.inference_mode()
@@ -26,7 +26,7 @@ def main():
     ap.add_argument("--out_dir", required=True)
     ap.add_argument("--max_suffix", type=int, default=12)
     ap.add_argument("--stride", type=int, default=3)
-    ap.add_argument("--limit", type=int, default=120)
+    ap.add_argument("--limit", type=int, default=80)
     a = ap.parse_args()
     tok, model = load(a.model)
     blocks = model.model.layers

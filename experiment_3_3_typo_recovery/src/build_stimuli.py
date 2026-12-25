@@ -113,7 +113,9 @@ class Builder:
         if self.forms.get(w, 0) > 0:
             return False
         t = self.kiwi.tokenize(w)
-        return not (len(t) == 1 and t[0].tag in ("NNG", "NNP", "MAG", "VA", "VV"))
+        if len(t) == 1:
+            return t[0].tag not in ("NNG", "NNP", "NNB", "NP", "NR", "MAG", "MM", "IC")
+        return not (t[0].tag[0] == "V" and t[1].tag[0] == "E")   # 용언 활용형(적다, 보자 …) 제외
 
     def attested(self, w):
         return all(self.syl.get(ch, 0) >= self.min_syl for ch in w)
