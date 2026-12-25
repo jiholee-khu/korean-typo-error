@@ -1,0 +1,14 @@
+{
+  "klue_roberta_base": {
+    "R2_category_only": 0.12677882046395095,
+    "R2_tokenization_only": 0.4740498084775623,
+    "R2_both": 0.6690513512611735,
+    "R2_pair_identity": 0.9863454430799031
+  },
+  "qwen3_1_7b": {
+    "R2_category_only": 0.2036086865327168,
+    "R2_tokenization_only": 0.48367753726053264,
+    "R2_both": 0.5091826401875461,
+    "R2_pair_identity": 0.9459460810453485
+  }
+}
