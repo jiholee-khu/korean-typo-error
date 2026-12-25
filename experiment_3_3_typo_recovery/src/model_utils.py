@@ -64,8 +64,22 @@ class Resplitter:
             pieces[k:k + 1] = [pieces[k][:c], pieces[k][c:]]
         return [self.tab[p] for p in pieces]
 
+    def like(self, ids: List[int], ref: List[int], rng: random.Random) -> Optional[List[int]]:
+        """ref(같은 길이의 오타)가 쪼개진 자리와 같은 자리에서 자른다. 그 조각이 어휘에 없으면 토큰 수만 맞춘다."""
+        word, cuts, k = b"".join(self.inv[i] for i in ids), [], 0
+        for i in ref:
+            cuts.append(word[k:k + len(self.inv[i])])
+            k += len(self.inv[i])
+        if b"".join(cuts) == word and all(c in self.tab for c in cuts):
+            return [self.tab[c] for c in cuts]
+        return self(ids, len(ref), rng)
 
-def sentence_inputs(item: dict, tok, resplit: Optional[Resplitter], max_suffix: int):
+
+# 실제 단어를 짝이 되는 오타와 같은 자리에서 쪼갠 조건 (영어: 실제 단어는 토큰 1개, 오타는 2개 이상이기 때문)
+SPLIT_LIKE = {"neighbor_split": "nonword1", "unrelated_split": "unrel_typo"}
+
+
+def sentence_inputs(item: dict, tok, resplit: Optional[Resplitter], max_suffix: int, splitter: Optional[Resplitter] = None):
     """조건별 {ids, last(어절 마지막 토큰), noun_last, n_span}. suffix 토큰열은 모든 조건에서 동일하다."""
     pre = word_ids(tok, item["prefix"].rstrip(" "))
     suf = word_ids(tok, item["suffix"])[:max_suffix]
@@ -78,11 +92,14 @@ def sentence_inputs(item: dict, tok, resplit: Optional[Resplitter], max_suffix: 
         ids = resplit(span["clean"], n, random.Random(item["id"]))
         if ids:
             span["resplit"] = ids
+    for c, ref in SPLIT_LIKE.items():
+        if c in span:
+            span[c] = (splitter or Resplitter(tok)).like(span[c], span[ref], random.Random(item["id"]))
     out = {}
     for c, s in span.items():
         a = len(bos) + len(pre)
         out[c] = {"ids": bos + pre + s + suf, "n_pre": a, "last": a + len(s) - 1, "n_span": len(s)}
-        if c != "resplit":  # 명사 마지막 토큰 (조사가 별도 토큰이면 last보다 앞)
+        if c != "resplit" and c not in SPLIT_LIKE:  # 명사 마지막 토큰 (조사가 별도 토큰이면 last보다 앞)
             off = tok(" " + item["forms"][c] + item["josa"], add_special_tokens=False,
                       return_offsets_mapping=True)["offset_mapping"]
             end = 1 + len(item["forms"][c])

@@ -1,0 +1,40 @@
+check,model,n,est,lo,hi,lo90,hi90,p
+delta: drop top 5% total KL,qwen3_1_7b_base,570,-0.02471,-0.08539,0.03726,-0.07652,0.02734,0.4496
+delta: same token count (typo = neighbour),qwen3_1_7b_base,411,-0.03632,-0.1086,0.03551,-0.09671,0.02346,0.3222
+delta: first half of words,qwen3_1_7b_base,300,0.01219,-0.08168,0.1075,-0.0654,0.09191,0.8031
+delta: second half of words,qwen3_1_7b_base,300,-0.07875,-0.1612,0.00749,-0.1484,-0.00698,0.07419
+"context choice / JS(typo, neighbour): all",qwen3_1_7b_base,600,0.1544,0.09479,0.2136,0.1049,0.2041,0.0002
+"context choice / JS(typo, neighbour): neighbour at least as frequent",qwen3_1_7b_base,284,0.1419,0.06181,0.2254,0.0736,0.2112,0.0012
+"context choice / JS(typo, neighbour): same token count (clean = neighbour)",qwen3_1_7b_base,423,0.178,0.1084,0.2495,0.1198,0.2373,0.0002
+delta: drop top 5% total KL,qwen3_8b_base,570,0.02356,-0.04344,0.08903,-0.03194,0.07829,0.488
+delta: same token count (typo = neighbour),qwen3_8b_base,411,0.02163,-0.0494,0.09343,-0.03833,0.08314,0.5663
+delta: first half of words,qwen3_8b_base,300,0.06731,-0.01697,0.1548,-0.004306,0.1394,0.1232
+delta: second half of words,qwen3_8b_base,300,-0.02709,-0.1199,0.06388,-0.1048,0.05003,0.5675
+"context choice / JS(typo, neighbour): all",qwen3_8b_base,600,0.1537,0.09088,0.2169,0.101,0.2075,0.0002
+"context choice / JS(typo, neighbour): neighbour at least as frequent",qwen3_8b_base,284,0.1045,0.01051,0.1982,0.02527,0.1842,0.0296
+"context choice / JS(typo, neighbour): same token count (clean = neighbour)",qwen3_8b_base,423,0.1268,0.04946,0.2055,0.06114,0.1918,0.0012
+delta: drop top 5% total KL,kanana_2_1b,570,0.008684,-0.04688,0.06484,-0.03794,0.05542,0.7687
+delta: same token count (typo = neighbour),kanana_2_1b,393,0.04741,-0.02236,0.1163,-0.01126,0.1052,0.175
+delta: first half of words,kanana_2_1b,300,-0.006448,-0.07841,0.06623,-0.06706,0.05429,0.8497
+delta: second half of words,kanana_2_1b,300,0.02407,-0.05183,0.09883,-0.03865,0.0871,0.5189
+"context choice / JS(typo, neighbour): all",kanana_2_1b,600,0.2157,0.1571,0.275,0.1663,0.2653,0.0002
+"context choice / JS(typo, neighbour): neighbour at least as frequent",kanana_2_1b,284,0.2165,0.137,0.2972,0.1489,0.2846,0.0002
+"context choice / JS(typo, neighbour): same token count (clean = neighbour)",kanana_2_1b,439,0.1677,0.1009,0.2352,0.1113,0.224,0.0002
+delta: drop top 5% total KL,kanana_8b,570,0.0911,0.03568,0.1471,0.04441,0.1374,0.0018
+delta: same token count (typo = neighbour),kanana_8b,393,0.09943,0.03289,0.1667,0.043,0.1558,0.0038
+delta: first half of words,kanana_8b,300,0.08927,0.01241,0.1656,0.02527,0.1539,0.026
+delta: second half of words,kanana_8b,300,0.07573,0.007259,0.1484,0.01707,0.1361,0.0312
+"context choice / JS(typo, neighbour): all",kanana_8b,600,0.2958,0.2377,0.3525,0.2467,0.3446,0.0002
+"context choice / JS(typo, neighbour): neighbour at least as frequent",kanana_8b,284,0.2475,0.1711,0.3226,0.1837,0.3105,0.0002
+"context choice / JS(typo, neighbour): same token count (clean = neighbour)",kanana_8b,439,0.2593,0.1949,0.3231,0.2063,0.3141,0.0002
+delta: Kanana - Qwen3,kanana_8b - qwen3_8b_base,600,0.05888,-0.006043,0.1232,0.003311,0.1127,0.08059
+delta: Kanana - Qwen3,kanana_2_1b - qwen3_1_7b_base,600,0.0399,-0.02892,0.1072,-0.01727,0.09667,0.2554
+"main experiment, delta: low neighbour similarity",qwen3_0_6b,47,0.0204,-0.1373,0.1813,-0.1114,0.1502,0.7881
+"main experiment, delta: mid neighbour similarity",qwen3_0_6b,47,-0.1134,-0.3049,0.04699,-0.271,0.02357,0.184
+"main experiment, delta: high neighbour similarity",qwen3_0_6b,46,0.05051,-0.1586,0.2623,-0.1233,0.2265,0.6237
+"main experiment, delta: low neighbour similarity",qwen3_1_7b,47,-0.008519,-0.2238,0.2356,-0.19,0.1944,0.9345
+"main experiment, delta: mid neighbour similarity",qwen3_1_7b,47,-0.1149,-0.3317,0.1014,-0.2933,0.06506,0.282
+"main experiment, delta: high neighbour similarity",qwen3_1_7b,46,0.08938,-0.09721,0.3248,-0.07181,0.2845,0.3874
+"main experiment, delta: low neighbour similarity",kanana_2_1b,47,0.3071,0.1453,0.5078,0.1695,0.4694,0.0004
+"main experiment, delta: mid neighbour similarity",kanana_2_1b,47,-0.03741,-0.189,0.1245,-0.1653,0.09783,0.6617
+"main experiment, delta: high neighbour similarity",kanana_2_1b,46,-0.03679,-0.1647,0.1113,-0.145,0.08438,0.6349
