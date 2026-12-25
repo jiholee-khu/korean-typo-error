@@ -64,7 +64,7 @@ def main():
     words = [it["word"] for it in items]
     forms = sorted({f for it in items for f in it["forms"].values() if f})
     fi = {f: i for i, f in enumerate(forms)}
-    cands = sorted(set(words) | {it["forms"]["neighbor"] for it in items})
+    cands = sorted(set(words) | {it["forms"]["neighbor"] for it in items if it["forms"].get("neighbor")})
     ci = {w: i for i, w in enumerate(cands)}
     rows = []
     for fr, frame in enumerate(tqdm(FRAMES)):
@@ -76,6 +76,8 @@ def main():
         for l in range(H.shape[1]):
             for c in CONDS:
                 sel = [k for k, it in enumerate(items) if it["forms"].get(c)]
+                if not sel:
+                    continue
                 q = np.array([fi[items[k]["forms"][c]] for k in sel])
                 t = np.array([ci[words[k]] for k in sel])
                 w = np.array([fi[words[k]] for k in sel])
