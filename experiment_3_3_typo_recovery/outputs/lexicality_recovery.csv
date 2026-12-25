@@ -1,0 +1,9 @@
+model,cond,overlap_benefit,lo,hi
+qwen3_1_7b_base,nonword1,0.1705,0.1251,0.215
+qwen3_1_7b_base,neighbor,0.2028,0.1516,0.2526
+qwen3_8b_base,nonword1,0.1797,0.1299,0.2281
+qwen3_8b_base,neighbor,0.1564,0.1033,0.2077
+kanana_2_1b,nonword1,0.2321,0.1874,0.2753
+kanana_2_1b,neighbor,0.2245,0.176,0.2705
+kanana_8b,nonword1,0.3082,0.2648,0.3499
+kanana_8b,neighbor,0.226,0.1751,0.2752
