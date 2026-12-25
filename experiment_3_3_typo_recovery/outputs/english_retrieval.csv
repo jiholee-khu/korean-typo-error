@@ -1,0 +1,529 @@
+model,measure,layer,rate,n
+qwen3_1_7b_base,original (in context),0,0,476
+qwen3_1_7b_base,original (in context),1,0,476
+qwen3_1_7b_base,original (in context),2,0,476
+qwen3_1_7b_base,original (in context),3,0,476
+qwen3_1_7b_base,original (in context),4,0,476
+qwen3_1_7b_base,original (in context),5,0,476
+qwen3_1_7b_base,original (in context),6,0,476
+qwen3_1_7b_base,original (in context),7,0,476
+qwen3_1_7b_base,original (in context),8,0,476
+qwen3_1_7b_base,original (in context),9,0,476
+qwen3_1_7b_base,original (in context),10,0,476
+qwen3_1_7b_base,original (in context),11,0.004202,476
+qwen3_1_7b_base,original (in context),12,0,476
+qwen3_1_7b_base,original (in context),13,0,476
+qwen3_1_7b_base,original (in context),14,0,476
+qwen3_1_7b_base,original (in context),15,0,476
+qwen3_1_7b_base,original (in context),16,0,476
+qwen3_1_7b_base,original (in context),17,0,476
+qwen3_1_7b_base,original (in context),18,0,476
+qwen3_1_7b_base,original (in context),19,0.002101,476
+qwen3_1_7b_base,original (in context),20,0.002101,476
+qwen3_1_7b_base,original (in context),21,0,476
+qwen3_1_7b_base,original (in context),22,0,476
+qwen3_1_7b_base,original (in context),23,0.008403,476
+qwen3_1_7b_base,original (in context),24,0.01261,476
+qwen3_1_7b_base,original (in context),25,0.004202,476
+qwen3_1_7b_base,original (in context),26,0.008403,476
+qwen3_1_7b_base,original (in context),27,0,476
+qwen3_1_7b_base,original (in context),28,0,476
+qwen3_1_7b_base,"other word, same distance",0,0,476
+qwen3_1_7b_base,"other word, same distance",1,0,476
+qwen3_1_7b_base,"other word, same distance",2,0,476
+qwen3_1_7b_base,"other word, same distance",3,0,476
+qwen3_1_7b_base,"other word, same distance",4,0,476
+qwen3_1_7b_base,"other word, same distance",5,0,476
+qwen3_1_7b_base,"other word, same distance",6,0,476
+qwen3_1_7b_base,"other word, same distance",7,0,476
+qwen3_1_7b_base,"other word, same distance",8,0,476
+qwen3_1_7b_base,"other word, same distance",9,0,476
+qwen3_1_7b_base,"other word, same distance",10,0,476
+qwen3_1_7b_base,"other word, same distance",11,0,476
+qwen3_1_7b_base,"other word, same distance",12,0,476
+qwen3_1_7b_base,"other word, same distance",13,0,476
+qwen3_1_7b_base,"other word, same distance",14,0,476
+qwen3_1_7b_base,"other word, same distance",15,0,476
+qwen3_1_7b_base,"other word, same distance",16,0,476
+qwen3_1_7b_base,"other word, same distance",17,0,476
+qwen3_1_7b_base,"other word, same distance",18,0,476
+qwen3_1_7b_base,"other word, same distance",19,0,476
+qwen3_1_7b_base,"other word, same distance",20,0,476
+qwen3_1_7b_base,"other word, same distance",21,0,476
+qwen3_1_7b_base,"other word, same distance",22,0,476
+qwen3_1_7b_base,"other word, same distance",23,0,476
+qwen3_1_7b_base,"other word, same distance",24,0,476
+qwen3_1_7b_base,"other word, same distance",25,0,476
+qwen3_1_7b_base,"other word, same distance",26,0,476
+qwen3_1_7b_base,"other word, same distance",27,0,476
+qwen3_1_7b_base,"other word, same distance",28,0,476
+qwen3_1_7b_base,original (out of context),0,0,476
+qwen3_1_7b_base,original (out of context),1,0,476
+qwen3_1_7b_base,original (out of context),2,0,476
+qwen3_1_7b_base,original (out of context),3,0,476
+qwen3_1_7b_base,original (out of context),4,0,476
+qwen3_1_7b_base,original (out of context),5,0,476
+qwen3_1_7b_base,original (out of context),6,0,476
+qwen3_1_7b_base,original (out of context),7,0,476
+qwen3_1_7b_base,original (out of context),8,0,476
+qwen3_1_7b_base,original (out of context),9,0,476
+qwen3_1_7b_base,original (out of context),10,0,476
+qwen3_1_7b_base,original (out of context),11,0,476
+qwen3_1_7b_base,original (out of context),12,0,476
+qwen3_1_7b_base,original (out of context),13,0,476
+qwen3_1_7b_base,original (out of context),14,0,476
+qwen3_1_7b_base,original (out of context),15,0,476
+qwen3_1_7b_base,original (out of context),16,0,476
+qwen3_1_7b_base,original (out of context),17,0,476
+qwen3_1_7b_base,original (out of context),18,0,476
+qwen3_1_7b_base,original (out of context),19,0,476
+qwen3_1_7b_base,original (out of context),20,0,476
+qwen3_1_7b_base,original (out of context),21,0,476
+qwen3_1_7b_base,original (out of context),22,0,476
+qwen3_1_7b_base,original (out of context),23,0,476
+qwen3_1_7b_base,original (out of context),24,0,476
+qwen3_1_7b_base,original (out of context),25,0,476
+qwen3_1_7b_base,original (out of context),26,0,476
+qwen3_1_7b_base,original (out of context),27,0,476
+qwen3_1_7b_base,original (out of context),28,0,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",0,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",1,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",2,0,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",3,0.008403,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",4,0.01471,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",5,0.03571,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",6,0.04412,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",7,0.02941,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",8,0.02101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",9,0.02101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",10,0.01471,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",11,0.02311,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",12,0.004202,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",13,0.006303,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",14,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",15,0.004202,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",16,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",17,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",18,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",19,0,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",20,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",21,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",22,0.002101,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",23,0.008403,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",24,0.0105,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",25,0.008403,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",26,0.008403,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",27,0,476
+qwen3_1_7b_base,"correct spelling, split (out of context)",28,0,476
+qwen3_8b_base,original (in context),0,0,476
+qwen3_8b_base,original (in context),1,0,476
+qwen3_8b_base,original (in context),2,0,476
+qwen3_8b_base,original (in context),3,0,476
+qwen3_8b_base,original (in context),4,0,476
+qwen3_8b_base,original (in context),5,0.002101,476
+qwen3_8b_base,original (in context),6,0,476
+qwen3_8b_base,original (in context),7,0,476
+qwen3_8b_base,original (in context),8,0,476
+qwen3_8b_base,original (in context),9,0.01261,476
+qwen3_8b_base,original (in context),10,0.01681,476
+qwen3_8b_base,original (in context),11,0.002101,476
+qwen3_8b_base,original (in context),12,0.006303,476
+qwen3_8b_base,original (in context),13,0.002101,476
+qwen3_8b_base,original (in context),14,0,476
+qwen3_8b_base,original (in context),15,0,476
+qwen3_8b_base,original (in context),16,0,476
+qwen3_8b_base,original (in context),17,0,476
+qwen3_8b_base,original (in context),18,0,476
+qwen3_8b_base,original (in context),19,0,476
+qwen3_8b_base,original (in context),20,0,476
+qwen3_8b_base,original (in context),21,0,476
+qwen3_8b_base,original (in context),22,0,476
+qwen3_8b_base,original (in context),23,0,476
+qwen3_8b_base,original (in context),24,0,476
+qwen3_8b_base,original (in context),25,0,476
+qwen3_8b_base,original (in context),26,0,476
+qwen3_8b_base,original (in context),27,0,476
+qwen3_8b_base,original (in context),28,0,476
+qwen3_8b_base,original (in context),29,0,476
+qwen3_8b_base,original (in context),30,0,476
+qwen3_8b_base,original (in context),31,0,476
+qwen3_8b_base,original (in context),32,0,476
+qwen3_8b_base,original (in context),33,0,476
+qwen3_8b_base,original (in context),34,0,476
+qwen3_8b_base,original (in context),35,0,476
+qwen3_8b_base,original (in context),36,0,476
+qwen3_8b_base,"other word, same distance",0,0,476
+qwen3_8b_base,"other word, same distance",1,0,476
+qwen3_8b_base,"other word, same distance",2,0,476
+qwen3_8b_base,"other word, same distance",3,0,476
+qwen3_8b_base,"other word, same distance",4,0,476
+qwen3_8b_base,"other word, same distance",5,0.004202,476
+qwen3_8b_base,"other word, same distance",6,0,476
+qwen3_8b_base,"other word, same distance",7,0,476
+qwen3_8b_base,"other word, same distance",8,0,476
+qwen3_8b_base,"other word, same distance",9,0.004202,476
+qwen3_8b_base,"other word, same distance",10,0.004202,476
+qwen3_8b_base,"other word, same distance",11,0.004202,476
+qwen3_8b_base,"other word, same distance",12,0.004202,476
+qwen3_8b_base,"other word, same distance",13,0,476
+qwen3_8b_base,"other word, same distance",14,0,476
+qwen3_8b_base,"other word, same distance",15,0,476
+qwen3_8b_base,"other word, same distance",16,0,476
+qwen3_8b_base,"other word, same distance",17,0,476
+qwen3_8b_base,"other word, same distance",18,0,476
+qwen3_8b_base,"other word, same distance",19,0,476
+qwen3_8b_base,"other word, same distance",20,0,476
+qwen3_8b_base,"other word, same distance",21,0,476
+qwen3_8b_base,"other word, same distance",22,0,476
+qwen3_8b_base,"other word, same distance",23,0,476
+qwen3_8b_base,"other word, same distance",24,0,476
+qwen3_8b_base,"other word, same distance",25,0,476
+qwen3_8b_base,"other word, same distance",26,0,476
+qwen3_8b_base,"other word, same distance",27,0,476
+qwen3_8b_base,"other word, same distance",28,0,476
+qwen3_8b_base,"other word, same distance",29,0,476
+qwen3_8b_base,"other word, same distance",30,0,476
+qwen3_8b_base,"other word, same distance",31,0,476
+qwen3_8b_base,"other word, same distance",32,0,476
+qwen3_8b_base,"other word, same distance",33,0,476
+qwen3_8b_base,"other word, same distance",34,0,476
+qwen3_8b_base,"other word, same distance",35,0,476
+qwen3_8b_base,"other word, same distance",36,0,476
+qwen3_8b_base,original (out of context),0,0,476
+qwen3_8b_base,original (out of context),1,0,476
+qwen3_8b_base,original (out of context),2,0,476
+qwen3_8b_base,original (out of context),3,0.002101,476
+qwen3_8b_base,original (out of context),4,0.008403,476
+qwen3_8b_base,original (out of context),5,0.008403,476
+qwen3_8b_base,original (out of context),6,0.002101,476
+qwen3_8b_base,original (out of context),7,0,476
+qwen3_8b_base,original (out of context),8,0.002101,476
+qwen3_8b_base,original (out of context),9,0.01471,476
+qwen3_8b_base,original (out of context),10,0.02521,476
+qwen3_8b_base,original (out of context),11,0.008403,476
+qwen3_8b_base,original (out of context),12,0.008403,476
+qwen3_8b_base,original (out of context),13,0.002101,476
+qwen3_8b_base,original (out of context),14,0.002101,476
+qwen3_8b_base,original (out of context),15,0,476
+qwen3_8b_base,original (out of context),16,0.002101,476
+qwen3_8b_base,original (out of context),17,0,476
+qwen3_8b_base,original (out of context),18,0,476
+qwen3_8b_base,original (out of context),19,0,476
+qwen3_8b_base,original (out of context),20,0,476
+qwen3_8b_base,original (out of context),21,0,476
+qwen3_8b_base,original (out of context),22,0,476
+qwen3_8b_base,original (out of context),23,0,476
+qwen3_8b_base,original (out of context),24,0,476
+qwen3_8b_base,original (out of context),25,0,476
+qwen3_8b_base,original (out of context),26,0,476
+qwen3_8b_base,original (out of context),27,0,476
+qwen3_8b_base,original (out of context),28,0,476
+qwen3_8b_base,original (out of context),29,0,476
+qwen3_8b_base,original (out of context),30,0,476
+qwen3_8b_base,original (out of context),31,0,476
+qwen3_8b_base,original (out of context),32,0,476
+qwen3_8b_base,original (out of context),33,0,476
+qwen3_8b_base,original (out of context),34,0,476
+qwen3_8b_base,original (out of context),35,0,476
+qwen3_8b_base,original (out of context),36,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",0,0.002101,476
+qwen3_8b_base,"correct spelling, split (out of context)",1,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",2,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",3,0.02101,476
+qwen3_8b_base,"correct spelling, split (out of context)",4,0.09454,476
+qwen3_8b_base,"correct spelling, split (out of context)",5,0.1282,476
+qwen3_8b_base,"correct spelling, split (out of context)",6,0.02941,476
+qwen3_8b_base,"correct spelling, split (out of context)",7,0.006303,476
+qwen3_8b_base,"correct spelling, split (out of context)",8,0.01891,476
+qwen3_8b_base,"correct spelling, split (out of context)",9,0.2773,476
+qwen3_8b_base,"correct spelling, split (out of context)",10,0.3634,476
+qwen3_8b_base,"correct spelling, split (out of context)",11,0.1239,476
+qwen3_8b_base,"correct spelling, split (out of context)",12,0.05252,476
+qwen3_8b_base,"correct spelling, split (out of context)",13,0.006303,476
+qwen3_8b_base,"correct spelling, split (out of context)",14,0.002101,476
+qwen3_8b_base,"correct spelling, split (out of context)",15,0.002101,476
+qwen3_8b_base,"correct spelling, split (out of context)",16,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",17,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",18,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",19,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",20,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",21,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",22,0.002101,476
+qwen3_8b_base,"correct spelling, split (out of context)",23,0.006303,476
+qwen3_8b_base,"correct spelling, split (out of context)",24,0.004202,476
+qwen3_8b_base,"correct spelling, split (out of context)",25,0.01261,476
+qwen3_8b_base,"correct spelling, split (out of context)",26,0.01261,476
+qwen3_8b_base,"correct spelling, split (out of context)",27,0.0105,476
+qwen3_8b_base,"correct spelling, split (out of context)",28,0.0105,476
+qwen3_8b_base,"correct spelling, split (out of context)",29,0.01261,476
+qwen3_8b_base,"correct spelling, split (out of context)",30,0.004202,476
+qwen3_8b_base,"correct spelling, split (out of context)",31,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",32,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",33,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",34,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",35,0,476
+qwen3_8b_base,"correct spelling, split (out of context)",36,0,476
+kanana_2_1b,original (in context),0,0,476
+kanana_2_1b,original (in context),1,0,476
+kanana_2_1b,original (in context),2,0,476
+kanana_2_1b,original (in context),3,0,476
+kanana_2_1b,original (in context),4,0,476
+kanana_2_1b,original (in context),5,0,476
+kanana_2_1b,original (in context),6,0,476
+kanana_2_1b,original (in context),7,0,476
+kanana_2_1b,original (in context),8,0,476
+kanana_2_1b,original (in context),9,0,476
+kanana_2_1b,original (in context),10,0.004202,476
+kanana_2_1b,original (in context),11,0,476
+kanana_2_1b,original (in context),12,0.002101,476
+kanana_2_1b,original (in context),13,0.002101,476
+kanana_2_1b,original (in context),14,0.002101,476
+kanana_2_1b,original (in context),15,0,476
+kanana_2_1b,original (in context),16,0,476
+kanana_2_1b,original (in context),17,0,476
+kanana_2_1b,original (in context),18,0.002101,476
+kanana_2_1b,original (in context),19,0.008403,476
+kanana_2_1b,original (in context),20,0.006303,476
+kanana_2_1b,original (in context),21,0.006303,476
+kanana_2_1b,original (in context),22,0.01471,476
+kanana_2_1b,original (in context),23,0.008403,476
+kanana_2_1b,original (in context),24,0.0105,476
+kanana_2_1b,original (in context),25,0.0105,476
+kanana_2_1b,original (in context),26,0.01261,476
+kanana_2_1b,original (in context),27,0.0105,476
+kanana_2_1b,original (in context),28,0.004202,476
+kanana_2_1b,original (in context),29,0.004202,476
+kanana_2_1b,original (in context),30,0.008403,476
+kanana_2_1b,original (in context),31,0.002101,476
+kanana_2_1b,original (in context),32,0.002101,476
+kanana_2_1b,"other word, same distance",0,0,476
+kanana_2_1b,"other word, same distance",1,0,476
+kanana_2_1b,"other word, same distance",2,0,476
+kanana_2_1b,"other word, same distance",3,0,476
+kanana_2_1b,"other word, same distance",4,0,476
+kanana_2_1b,"other word, same distance",5,0,476
+kanana_2_1b,"other word, same distance",6,0,476
+kanana_2_1b,"other word, same distance",7,0,476
+kanana_2_1b,"other word, same distance",8,0,476
+kanana_2_1b,"other word, same distance",9,0,476
+kanana_2_1b,"other word, same distance",10,0.002101,476
+kanana_2_1b,"other word, same distance",11,0,476
+kanana_2_1b,"other word, same distance",12,0,476
+kanana_2_1b,"other word, same distance",13,0.002101,476
+kanana_2_1b,"other word, same distance",14,0,476
+kanana_2_1b,"other word, same distance",15,0,476
+kanana_2_1b,"other word, same distance",16,0,476
+kanana_2_1b,"other word, same distance",17,0.002101,476
+kanana_2_1b,"other word, same distance",18,0.002101,476
+kanana_2_1b,"other word, same distance",19,0,476
+kanana_2_1b,"other word, same distance",20,0.002101,476
+kanana_2_1b,"other word, same distance",21,0.002101,476
+kanana_2_1b,"other word, same distance",22,0,476
+kanana_2_1b,"other word, same distance",23,0,476
+kanana_2_1b,"other word, same distance",24,0,476
+kanana_2_1b,"other word, same distance",25,0,476
+kanana_2_1b,"other word, same distance",26,0,476
+kanana_2_1b,"other word, same distance",27,0,476
+kanana_2_1b,"other word, same distance",28,0,476
+kanana_2_1b,"other word, same distance",29,0,476
+kanana_2_1b,"other word, same distance",30,0,476
+kanana_2_1b,"other word, same distance",31,0,476
+kanana_2_1b,"other word, same distance",32,0,476
+kanana_2_1b,original (out of context),0,0,476
+kanana_2_1b,original (out of context),1,0,476
+kanana_2_1b,original (out of context),2,0,476
+kanana_2_1b,original (out of context),3,0,476
+kanana_2_1b,original (out of context),4,0,476
+kanana_2_1b,original (out of context),5,0,476
+kanana_2_1b,original (out of context),6,0,476
+kanana_2_1b,original (out of context),7,0,476
+kanana_2_1b,original (out of context),8,0,476
+kanana_2_1b,original (out of context),9,0,476
+kanana_2_1b,original (out of context),10,0.002101,476
+kanana_2_1b,original (out of context),11,0.004202,476
+kanana_2_1b,original (out of context),12,0.004202,476
+kanana_2_1b,original (out of context),13,0,476
+kanana_2_1b,original (out of context),14,0,476
+kanana_2_1b,original (out of context),15,0,476
+kanana_2_1b,original (out of context),16,0.002101,476
+kanana_2_1b,original (out of context),17,0.002101,476
+kanana_2_1b,original (out of context),18,0.004202,476
+kanana_2_1b,original (out of context),19,0.004202,476
+kanana_2_1b,original (out of context),20,0.004202,476
+kanana_2_1b,original (out of context),21,0,476
+kanana_2_1b,original (out of context),22,0.004202,476
+kanana_2_1b,original (out of context),23,0,476
+kanana_2_1b,original (out of context),24,0,476
+kanana_2_1b,original (out of context),25,0,476
+kanana_2_1b,original (out of context),26,0,476
+kanana_2_1b,original (out of context),27,0,476
+kanana_2_1b,original (out of context),28,0.002101,476
+kanana_2_1b,original (out of context),29,0,476
+kanana_2_1b,original (out of context),30,0,476
+kanana_2_1b,original (out of context),31,0,476
+kanana_2_1b,original (out of context),32,0,476
+kanana_2_1b,"correct spelling, split (out of context)",0,0.004202,476
+kanana_2_1b,"correct spelling, split (out of context)",1,0.004202,476
+kanana_2_1b,"correct spelling, split (out of context)",2,0.004202,476
+kanana_2_1b,"correct spelling, split (out of context)",3,0.006303,476
+kanana_2_1b,"correct spelling, split (out of context)",4,0.03782,476
+kanana_2_1b,"correct spelling, split (out of context)",5,0.1366,476
+kanana_2_1b,"correct spelling, split (out of context)",6,0.1576,476
+kanana_2_1b,"correct spelling, split (out of context)",7,0.1765,476
+kanana_2_1b,"correct spelling, split (out of context)",8,0.166,476
+kanana_2_1b,"correct spelling, split (out of context)",9,0.166,476
+kanana_2_1b,"correct spelling, split (out of context)",10,0.1702,476
+kanana_2_1b,"correct spelling, split (out of context)",11,0.09874,476
+kanana_2_1b,"correct spelling, split (out of context)",12,0.07983,476
+kanana_2_1b,"correct spelling, split (out of context)",13,0.04412,476
+kanana_2_1b,"correct spelling, split (out of context)",14,0.02731,476
+kanana_2_1b,"correct spelling, split (out of context)",15,0.03992,476
+kanana_2_1b,"correct spelling, split (out of context)",16,0.03571,476
+kanana_2_1b,"correct spelling, split (out of context)",17,0.03151,476
+kanana_2_1b,"correct spelling, split (out of context)",18,0.03782,476
+kanana_2_1b,"correct spelling, split (out of context)",19,0.03151,476
+kanana_2_1b,"correct spelling, split (out of context)",20,0.03151,476
+kanana_2_1b,"correct spelling, split (out of context)",21,0.03782,476
+kanana_2_1b,"correct spelling, split (out of context)",22,0.03571,476
+kanana_2_1b,"correct spelling, split (out of context)",23,0.04202,476
+kanana_2_1b,"correct spelling, split (out of context)",24,0.04622,476
+kanana_2_1b,"correct spelling, split (out of context)",25,0.03571,476
+kanana_2_1b,"correct spelling, split (out of context)",26,0.05252,476
+kanana_2_1b,"correct spelling, split (out of context)",27,0.04412,476
+kanana_2_1b,"correct spelling, split (out of context)",28,0.03151,476
+kanana_2_1b,"correct spelling, split (out of context)",29,0.02311,476
+kanana_2_1b,"correct spelling, split (out of context)",30,0,476
+kanana_2_1b,"correct spelling, split (out of context)",31,0,476
+kanana_2_1b,"correct spelling, split (out of context)",32,0,476
+kanana_8b,original (in context),0,0,476
+kanana_8b,original (in context),1,0,476
+kanana_8b,original (in context),2,0,476
+kanana_8b,original (in context),3,0,476
+kanana_8b,original (in context),4,0,476
+kanana_8b,original (in context),5,0,476
+kanana_8b,original (in context),6,0,476
+kanana_8b,original (in context),7,0.002101,476
+kanana_8b,original (in context),8,0.008403,476
+kanana_8b,original (in context),9,0.01891,476
+kanana_8b,original (in context),10,0.05042,476
+kanana_8b,original (in context),11,0.07143,476
+kanana_8b,original (in context),12,0.07143,476
+kanana_8b,original (in context),13,0.07353,476
+kanana_8b,original (in context),14,0.06092,476
+kanana_8b,original (in context),15,0.06513,476
+kanana_8b,original (in context),16,0.03992,476
+kanana_8b,original (in context),17,0.05042,476
+kanana_8b,original (in context),18,0.05042,476
+kanana_8b,original (in context),19,0.06092,476
+kanana_8b,original (in context),20,0.06092,476
+kanana_8b,original (in context),21,0.06303,476
+kanana_8b,original (in context),22,0.06092,476
+kanana_8b,original (in context),23,0.07353,476
+kanana_8b,original (in context),24,0.06933,476
+kanana_8b,original (in context),25,0.07143,476
+kanana_8b,original (in context),26,0.06723,476
+kanana_8b,original (in context),27,0.06723,476
+kanana_8b,original (in context),28,0.04832,476
+kanana_8b,original (in context),29,0.02521,476
+kanana_8b,original (in context),30,0.02311,476
+kanana_8b,original (in context),31,0.006303,476
+kanana_8b,original (in context),32,0.004202,476
+kanana_8b,"other word, same distance",0,0,476
+kanana_8b,"other word, same distance",1,0,476
+kanana_8b,"other word, same distance",2,0,476
+kanana_8b,"other word, same distance",3,0,476
+kanana_8b,"other word, same distance",4,0,476
+kanana_8b,"other word, same distance",5,0.002101,476
+kanana_8b,"other word, same distance",6,0.004202,476
+kanana_8b,"other word, same distance",7,0.004202,476
+kanana_8b,"other word, same distance",8,0.006303,476
+kanana_8b,"other word, same distance",9,0.01471,476
+kanana_8b,"other word, same distance",10,0.01681,476
+kanana_8b,"other word, same distance",11,0.01681,476
+kanana_8b,"other word, same distance",12,0.01681,476
+kanana_8b,"other word, same distance",13,0.01261,476
+kanana_8b,"other word, same distance",14,0.01471,476
+kanana_8b,"other word, same distance",15,0.01681,476
+kanana_8b,"other word, same distance",16,0.0105,476
+kanana_8b,"other word, same distance",17,0.01261,476
+kanana_8b,"other word, same distance",18,0.008403,476
+kanana_8b,"other word, same distance",19,0.01261,476
+kanana_8b,"other word, same distance",20,0.008403,476
+kanana_8b,"other word, same distance",21,0.0105,476
+kanana_8b,"other word, same distance",22,0.0105,476
+kanana_8b,"other word, same distance",23,0.008403,476
+kanana_8b,"other word, same distance",24,0.01261,476
+kanana_8b,"other word, same distance",25,0.01891,476
+kanana_8b,"other word, same distance",26,0.01261,476
+kanana_8b,"other word, same distance",27,0.01261,476
+kanana_8b,"other word, same distance",28,0.008403,476
+kanana_8b,"other word, same distance",29,0.004202,476
+kanana_8b,"other word, same distance",30,0.008403,476
+kanana_8b,"other word, same distance",31,0.002101,476
+kanana_8b,"other word, same distance",32,0,476
+kanana_8b,original (out of context),0,0,476
+kanana_8b,original (out of context),1,0,476
+kanana_8b,original (out of context),2,0,476
+kanana_8b,original (out of context),3,0,476
+kanana_8b,original (out of context),4,0,476
+kanana_8b,original (out of context),5,0.002101,476
+kanana_8b,original (out of context),6,0.004202,476
+kanana_8b,original (out of context),7,0.008403,476
+kanana_8b,original (out of context),8,0.02731,476
+kanana_8b,original (out of context),9,0.02941,476
+kanana_8b,original (out of context),10,0.02941,476
+kanana_8b,original (out of context),11,0.04202,476
+kanana_8b,original (out of context),12,0.06303,476
+kanana_8b,original (out of context),13,0.06933,476
+kanana_8b,original (out of context),14,0.05252,476
+kanana_8b,original (out of context),15,0.04622,476
+kanana_8b,original (out of context),16,0.03361,476
+kanana_8b,original (out of context),17,0.03571,476
+kanana_8b,original (out of context),18,0.03992,476
+kanana_8b,original (out of context),19,0.04622,476
+kanana_8b,original (out of context),20,0.03992,476
+kanana_8b,original (out of context),21,0.04412,476
+kanana_8b,original (out of context),22,0.05042,476
+kanana_8b,original (out of context),23,0.05042,476
+kanana_8b,original (out of context),24,0.04412,476
+kanana_8b,original (out of context),25,0.04412,476
+kanana_8b,original (out of context),26,0.03782,476
+kanana_8b,original (out of context),27,0.03151,476
+kanana_8b,original (out of context),28,0.02101,476
+kanana_8b,original (out of context),29,0.01471,476
+kanana_8b,original (out of context),30,0.01681,476
+kanana_8b,original (out of context),31,0.008403,476
+kanana_8b,original (out of context),32,0,476
+kanana_8b,"correct spelling, split (out of context)",0,0.004202,476
+kanana_8b,"correct spelling, split (out of context)",1,0.004202,476
+kanana_8b,"correct spelling, split (out of context)",2,0.004202,476
+kanana_8b,"correct spelling, split (out of context)",3,0.02101,476
+kanana_8b,"correct spelling, split (out of context)",4,0.2815,476
+kanana_8b,"correct spelling, split (out of context)",5,0.7983,476
+kanana_8b,"correct spelling, split (out of context)",6,0.895,476
+kanana_8b,"correct spelling, split (out of context)",7,0.9139,476
+kanana_8b,"correct spelling, split (out of context)",8,0.9307,476
+kanana_8b,"correct spelling, split (out of context)",9,0.9286,476
+kanana_8b,"correct spelling, split (out of context)",10,0.937,476
+kanana_8b,"correct spelling, split (out of context)",11,0.9265,476
+kanana_8b,"correct spelling, split (out of context)",12,0.9118,476
+kanana_8b,"correct spelling, split (out of context)",13,0.8845,476
+kanana_8b,"correct spelling, split (out of context)",14,0.8508,476
+kanana_8b,"correct spelling, split (out of context)",15,0.8529,476
+kanana_8b,"correct spelling, split (out of context)",16,0.7878,476
+kanana_8b,"correct spelling, split (out of context)",17,0.792,476
+kanana_8b,"correct spelling, split (out of context)",18,0.7626,476
+kanana_8b,"correct spelling, split (out of context)",19,0.75,476
+kanana_8b,"correct spelling, split (out of context)",20,0.6534,476
+kanana_8b,"correct spelling, split (out of context)",21,0.6576,476
+kanana_8b,"correct spelling, split (out of context)",22,0.6387,476
+kanana_8b,"correct spelling, split (out of context)",23,0.7416,476
+kanana_8b,"correct spelling, split (out of context)",24,0.7038,476
+kanana_8b,"correct spelling, split (out of context)",25,0.7206,476
+kanana_8b,"correct spelling, split (out of context)",26,0.6807,476
+kanana_8b,"correct spelling, split (out of context)",27,0.6723,476
+kanana_8b,"correct spelling, split (out of context)",28,0.5882,476
+kanana_8b,"correct spelling, split (out of context)",29,0.4496,476
+kanana_8b,"correct spelling, split (out of context)",30,0.4076,476
+kanana_8b,"correct spelling, split (out of context)",31,0.3004,476
+kanana_8b,"correct spelling, split (out of context)",32,0.09454,476
