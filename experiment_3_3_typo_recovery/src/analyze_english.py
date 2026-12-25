@@ -95,6 +95,57 @@ def main():
         print(x.round(3).to_string(index=False), "\n")
     print(ret.pivot_table(index="measure", columns="model", values="rate", aggfunc="max").round(3))
 
+    figs(r, ret, ms, f"{a.out}/plots")
+
+
+def figs(r, ret, ms, plots):
+    from .analyze_lexicality import NAMES
+    from .explore import INK, MUTED, grid, plt
+    # fig6: 겹침 이득, 한국어(후속 2) 옆에 영어
+    ko = pd.read_csv("outputs/lexicality_recovery.csv")
+    rows = (("nonword1", "#00b894", "Typo (non-word)"), ("neighbor", "#f2a600", "Real word"),
+            ("neighbor_split", "#257de0", "Real word, cut into pieces like the typo"))
+    f, axes = plt.subplots(1, 2, figsize=(7.4, .72 * len(ms) + .9), sharey=True, sharex=True)
+    y = np.arange(len(ms))[::-1]
+    for ax, d0, title in ((axes[0], ko, "Korean"), (axes[1], r, "English")):
+        cs = [c for c in rows if c[0] in set(d0.cond)]
+        for k, (c, col, lab) in enumerate(cs):
+            d, yy = d0[d0.cond == c].set_index("model").loc[ms], y + .24 * ((len(cs) - 1) / 2 - k)
+            ax.hlines(yy, d.lo, d.hi, color=col, lw=2)
+            ax.plot(d.overlap_benefit, yy, "o", ms=6, color=col, mec="white", mew=1, label=lab)
+            for v, h, q in zip(d.overlap_benefit, d.hi, yy):
+                ax.annotate(f"{v:.2f}", (h, q), xytext=(4, 0), textcoords="offset points", va="center", fontsize=7, color=INK)
+        ax.axvline(0, color=MUTED, lw=.8)
+        ax.set_yticks(y, [NAMES[m] for m in ms])
+        ax.set_ylim(-.6, len(ms) - .4)
+        ax.set_title(title)
+        grid(ax, "x")
+    f.supxlabel("Benefit of overlapping with the original word: 1 - KL(overlapping) / KL(non-overlapping), 95% CI",
+                fontsize=8, color=MUTED, y=-.06)
+    f.legend(*axes[1].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .97), ncol=3, frameon=False, fontsize=8)
+    f.savefig(f"{plots}/fig6_english.png")
+    plt.close(f)
+
+    # fig7: 레이어별 식별률
+    lines = (("correct spelling, split (out of context)", "#257de0", "Correct word cut into pieces -> itself"),
+             ("original (in context)", "#00b894", "Typo -> original word (fits the context)"),
+             ("original (out of context)", "#8a8a8a", "Typo -> original word (does not fit the context)"),
+             ("other word, same distance", "#f2a600", "Typo -> another word, also one letter away"))
+    f, axes = plt.subplots(1, len(ms), figsize=(2.5 * len(ms) + .6, 2.5), sharey=True)
+    for ax, m in zip(np.atleast_1d(axes), ms):
+        for k, col, lab in lines:
+            d = ret[(ret.model == m) & (ret.measure == k)].sort_values("layer")
+            ax.plot(d.layer, 100 * d.rate, color=col, lw=2, label=lab)
+        ax.set_title(NAMES[m])
+        ax.set_ylim(0)
+        ax.set_xlabel("Layer")
+        grid(ax, "y")
+    np.atleast_1d(axes)[0].set_ylabel("Nearest token in the\nwhole vocabulary (% of words)")
+    f.legend(*np.atleast_1d(axes)[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .98), ncol=2,
+             frameon=False, fontsize=8)
+    f.savefig(f"{plots}/fig7_retrieval.png")
+    plt.close(f)
+
 
 if __name__ == "__main__":
     main()
