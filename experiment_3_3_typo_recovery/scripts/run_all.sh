@@ -28,7 +28,17 @@ for i in 0 1 2; do
   python -m src.run_lexicon --model "${IDS[$i]}" --stimuli data/stimuli_tense.jsonl --out_dir "outputs/tense/${NAMES[$i]}"
 done
 
+# 후속 2: 뜻을 통제한 이웃 단어, base 모델 4개 (PLAN.md 참고). 8B는 레이어를 하나씩 올려 실행하며 각각 약 1시간, 디스크 16GB가 든다
+[ -f data/semantics.npz ] || python -m src.build_semantics
+[ -f data/stimuli_lexicality.jsonl ] || python -m src.build_lexicality
+for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
+         "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
+  set -- $m
+  [ -f "outputs/lexicality/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --out_dir "outputs/lexicality/$2"
+done
+
 python -m src.analyze
 python -m src.explore
 python -m src.analyze_tense
+python -m src.analyze_lexicality
 echo "[$(date +%T)] done"
