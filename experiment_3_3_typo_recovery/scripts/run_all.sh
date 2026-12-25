@@ -34,7 +34,7 @@ done
 for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
          "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
   set -- $m
-  [ -f "outputs/lexicality/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --out_dir "outputs/lexicality/$2"
+  [ -f "outputs/lexicality/$2/sentence_gaps.parquet" ] || python -m src.run_layerwise --model "$1" --out_dir "outputs/lexicality/$2"
 done
 
 # 후속 3: 영어 (PLAN.md 참고). 후속 2와 같은 모델 4개
@@ -42,8 +42,20 @@ done
 for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
          "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
   set -- $m
-  [ -f "outputs/english/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_english.jsonl --lens \
+  [ -f "outputs/english/$2/retrieval.parquet" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_english.jsonl --lens \
     --conds clean nonword1 neighbor unrelated unrel_typo neighbor_split unrelated_split --out_dir "outputs/english/$2"
+done
+
+# 후속 4: 사람이 실제로 낸 오타 (PLAN.md 참고). 위키백과 두 시점을 비교하므로 약 4GB를 더 내려받는다
+for l in ko en; do
+  [ -f data/wiki_counts_$l.json ] || python -m src.mine_wiki_typos $l $([ $l = en ] && echo "--old 12 28 --new 6 7 22 23")
+  [ -f data/stimuli_real_$l.jsonl ] || python -m src.build_real $l
+  for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
+           "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
+    set -- $m
+    [ -f "outputs/real/$l/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_real_$l.jsonl \
+      --conds clean real synth garble --out_dir "outputs/real/$l/$2"
+  done
 done
 
 python -m src.analyze
@@ -53,4 +65,5 @@ python -m src.analyze_lexicality
 python -m src.posthoc_lexicality
 python -m src.analyze_english
 python -m src.posthoc_english
+python -m src.analyze_real
 echo "[$(date +%T)] done"

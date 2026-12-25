@@ -13,3 +13,4 @@ pyarrow>=14.0
 matplotlib>=3.7
 tqdm>=4.66
 pytest>=8.0
+spylls>=0.1.7        # 영어 사전 (후속 4)
