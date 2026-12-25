@@ -42,8 +42,7 @@ Gap_l = 1 - cosine(h_l(clean span), h_l(typo span))
 
 ![Qwen3-1.7B 레이어별 gap](experiment_3_2_embedding_gap/outputs/qwen3_1_7b/plots/layerwise_span_mean_by_category.png)
 
-*Qwen3-1.7B의 레이어별 평균 gap. [1] 자모 교란, [2] 음운 변동, [3] 시각적 유사/오타자, [4] 구어체 축약, [5] 음성인식/자동생성.
-(그림 범례는 한글 글꼴이 깨져 있어 번호로 읽는다.)*
+*Qwen3-1.7B의 오류 유형별 평균 gap.*
 
 모든 유형에서 gap은 임베딩 층에서 가장 크고 레이어를 지나며 줄어든다. 음운 변동의 gap이 전 구간에서 가장 크다.
 
@@ -69,7 +68,8 @@ Gap_l = 1 - cosine(h_l(clean span), h_l(typo span))
 <summary>실행 방법과 CLI 옵션</summary>
 
 원본 데이터셋 `korean_typo_synthetic_8cat_4000.csv`는 레포에 없어서 `experiment_3_2_embedding_gap/data/`에 직접 넣어야 한다.
-아래 명령은 `experiment_3_2_embedding_gap/`에서 실행한다. 출력 파일과 컬럼 설명은 [폴더 README](experiment_3_2_embedding_gap/README.md)에 있다.
+아래 명령은 `experiment_3_2_embedding_gap/`에서 실행한다. 그림만 다시 그리려면 `python scripts/redraw_plots.py`를 쓴다(한글 글꼴 필요. Ubuntu: `apt-get install fonts-nanum`).
+출력 파일과 컬럼 설명은 [폴더 README](experiment_3_2_embedding_gap/README.md)에 있다.
 
 ```bash
 # Qwen3-1.7B 전체 실행

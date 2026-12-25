@@ -1,14 +1,37 @@
 """Matplotlib plots for Experiment 3.2 results. No seaborn."""
 import os
 from typing import List, Optional
+import matplotlib
 import matplotlib.pyplot as plt
-import matplotlib.cm as cm
+from matplotlib import font_manager
 import numpy as np
 import pandas as pd
 
 
+KOREAN_FONTS = ["NanumGothic", "Malgun Gothic", "Apple SD Gothic Neo", "AppleGothic", "Noto Sans CJK KR", "Noto Sans KR"]
+
+
+def _use_korean_font() -> None:
+    """Category names are Korean; matplotlib's default font has no Hangul and draws empty boxes."""
+    manager = font_manager.fontManager
+    if not any(f.name in KOREAN_FONTS for f in manager.ttflist):
+        # matplotlib caches the font list, so a font installed after the first run has to be added by hand
+        for path in set(font_manager.findSystemFonts()) - {f.fname for f in manager.ttflist}:
+            try:
+                manager.addfont(path)
+            except Exception:
+                pass  # unreadable or unsupported font file
+    installed = {f.name for f in manager.ttflist}
+    found = [f for f in KOREAN_FONTS if f in installed]
+    if not found:
+        print("[plot] WARNING: no Korean font found, labels will be broken (Ubuntu: apt-get install fonts-nanum)")
+        return
+    # Hangul from the Korean font, everything else from the default one
+    matplotlib.rcParams["font.family"] = ["DejaVu Sans", found[0]]
+
+
 def _category_colors(categories: List):
-    cmap = cm.get_cmap("tab10", max(len(categories), 1))
+    cmap = matplotlib.colormaps["tab10"].resampled(max(len(categories), 1))
     return {cat: cmap(i) for i, cat in enumerate(categories)}
 
 
@@ -76,7 +99,8 @@ def _last_layer_boxplot(
     box_data = [data[data["subcategory_ko"] == sc]["gap"].values for sc in subcats]
 
     fig, ax = plt.subplots(figsize=(max(8, len(subcats) * 1.5), 6))
-    bp = ax.boxplot(box_data, labels=subcats, patch_artist=True)
+    bp = ax.boxplot(box_data, patch_artist=True)
+    ax.set_xticks(range(1, len(subcats) + 1), subcats)
 
     colors = _category_colors(subcats)
     for patch, sc in zip(bp["boxes"], subcats):
@@ -146,6 +170,7 @@ def _fragmentation_scatter(
 
 
 def create_all_plots(gaps_df: pd.DataFrame, output_dir: str, num_layers: int) -> None:
+    _use_korean_font()
     plots_dir = os.path.join(output_dir, "plots")
     os.makedirs(plots_dir, exist_ok=True)
 
