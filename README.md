@@ -18,26 +18,244 @@
 
 *원래 단어와의 코사인 거리. 오타(초록)뿐 아니라 무관한 단어(회색)도 레이어를 지나며 함께 줄어든다.*
 
-## 구성
+## 목차
 
-| 폴더 | 질문 | 내용 |
+- [Exp 3.2: 오타는 내부 표현을 얼마나 바꾸는가?](#exp-32-오타는-내부-표현을-얼마나-바꾸는가)
+- [Exp 3.3: 모델은 오타를 복원하는가?](#exp-33-모델은-오타를-복원하는가)
+- [한계](#한계) · [재현](#재현-exp-33) · [관련 연구](#관련-연구) · [데이터와 모델](#데이터와-모델)
+
+## Exp 3.2: 오타는 내부 표현을 얼마나 바꾸는가?
+
+정상 문장과 오타 문장을 같은 모델에 넣고, 오타가 난 단어의 hidden state 차이를 레이어별로 잰다.
+
+```
+Gap_l = 1 - cosine(h_l(clean span), h_l(typo span))
+```
+
+- **오류 유형 5종:** 자모 교란, 음운 변동, 시각적 유사/오타자, 구어체 축약, 음성인식/자동생성 오류
+- **모델:** Qwen3-1.7B(주 모델), KLUE-RoBERTa(인코더로 교차 확인)
+- **표현 위치:** 단어 토큰 평균(`span_mean`), 단어 마지막 토큰(`span_last`), 단어 바로 뒤 토큰(`post_span`)
+- Qwen은 앞 문맥만 보는 모델이라, 이 gap은 문장 전체의 의미 차이가 아니라 그 지점까지 읽었을 때의 내부 상태 차이다.
+
+![Qwen3-1.7B 레이어별 gap](experiment_3_2_embedding_gap/outputs/qwen3_1_7b/plots/layerwise_span_mean_by_category.png)
+
+*Qwen3-1.7B의 레이어별 평균 gap. [1] 자모 교란, [2] 음운 변동, [3] 시각적 유사/오타자, [4] 구어체 축약, [5] 음성인식/자동생성.
+(그림 범례는 한글 글꼴이 깨져 있어 번호로 읽는다.)*
+
+모든 유형에서 gap은 임베딩 층에서 가장 크고 레이어를 지나며 줄어든다. 음운 변동의 gap이 전 구간에서 가장 크다.
+
+### 점검 결과
+
+커밋된 결과 CSV를 다시 분석해([`audit/`](experiment_3_2_embedding_gap/audit)) 두 가지 문제를 찾았다. 마지막 레이어, Qwen3-1.7B 기준이다.
+
+| 오류 유형 | 행 수 | 고유 오타쌍 | gap 감소율 (원래 값) | gap 감소율 (정규화) |
+|---|---|---|---|---|
+| 자모 교란 | 500 | 386 | 72% | 43% |
+| 음운 변동 | 500 | 40 | 77% | 38% |
+| 시각적 유사/오타자 | 500 | 402 | 73% | 44% |
+| 구어체 축약 | 500 | 33 | 83% | 58% |
+| 음성인식/자동생성 | 500 | 49 | 83% | 61% |
+
+1. **표본이 보기보다 작다.** 같은 오타쌍이 문장만 바꿔 반복되므로, 유형별 실효 표본은 500이 아니라 약 34–185개다.
+2. **감소율이 부풀려져 있다.** 후반 레이어에서는 모든 표현이 서로 가까워진다. 정상 문장 안의 무작위 토큰 쌍이 갖는 gap으로 나눠
+   이를 보정하면(표의 "정규화") 감소율이 크게 줄고, KLUE-RoBERTa의 세 유형에서는 거의 사라진다(2% 이하).
+
+그래서 gap 감소를 "오타가 정상 표현으로 수렴한다"고 읽어도 되는지 확인하려고 Exp 3.3을 설계했다.
+
+<details>
+<summary>실행 방법과 CLI 옵션</summary>
+
+원본 데이터셋 `korean_typo_synthetic_8cat_4000.csv`는 레포에 없어서 `experiment_3_2_embedding_gap/data/`에 직접 넣어야 한다.
+아래 명령은 `experiment_3_2_embedding_gap/`에서 실행한다. 출력 파일과 컬럼 설명은 [폴더 README](experiment_3_2_embedding_gap/README.md)에 있다.
+
+```bash
+# Qwen3-1.7B 전체 실행
+python run_exp32.py \
+  --config configs/exp32_qwen.yaml \
+  --data_path data/korean_typo_synthetic_8cat_4000.csv
+
+# KLUE-RoBERTa 전체 실행
+python run_exp32.py \
+  --config configs/exp32_klue.yaml \
+  --data_path data/korean_typo_synthetic_8cat_4000.csv
+
+# 스모크 테스트 (카테고리별 2개)
+bash scripts/run_smoke_test.sh
+
+# CLI 인자로 override 가능
+python run_exp32.py \
+  --config configs/exp32_qwen.yaml \
+  --data_path data/korean_typo_synthetic_8cat_4000.csv \
+  --max_samples_per_category 50 \
+  --output_dir outputs/qwen_small \
+  --context_mode sentence
+```
+
+**CLI 인자**
+
+| 인자 | 설명 |
+|---|---|
+| `--config` | YAML 설정 파일 경로 (필수) |
+| `--data_path` | 데이터셋 CSV 경로 |
+| `--model_name` | 모델 이름 (config override) |
+| `--model_type` | `causal_lm` 또는 `encoder` |
+| `--output_dir` | 결과 저장 디렉토리 |
+| `--category_ids` | 쉼표 구분 (예: `1,2,3,4,5`) |
+| `--max_samples_per_category` | 카테고리별 최대 샘플 수 |
+| `--batch_size` | 배치 크기 (현재 모델 호출은 1개씩 처리) |
+| `--context_mode` | `sentence` / `strong_sentence` / `target_only` |
+| `--cache_dir` | HuggingFace 캐시 디렉토리 |
+| `--seed` | 랜덤 시드 |
+
+CLI 인자가 YAML config보다 우선한다.
+
+</details>
+
+## Exp 3.3: 모델은 오타를 복원하는가?
+
+Exp 3.2에서 본 gap 감소를 **복원**(원래 단어를 알아냄)으로 읽어도 되는지, 통제 조건을 두어 검증한다.
+분석 계획은 본 실험 결과를 보기 전에 [`PLAN.md`](experiment_3_3_typo_recovery/PLAN.md)에 고정했다. 단, 소규모 스모크 테스트 뒤에 썼으므로 완전한 사전등록은 아니다.
+**확인적** 결과와 결과를 본 뒤 추가한 **사후** 분석을 구분해 적는다.
+
+### 설계
+
+KLUE(MRC·DP) 문장에서 뽑은 명사 173개. 한 단어가 모든 조건을 가지므로 문장·단어 차이가 상쇄된다.
+
+| 조건 | 예 (한옥) | 목적 |
 |---|---|---|
-| [`experiment_3_2_embedding_gap`](experiment_3_2_embedding_gap) | 오타는 내부 표현을 얼마나 바꾸는가? | 오류 유형 5종의 레이어별 gap 측정 (Qwen3-1.7B, KLUE-RoBERTa). [`audit/`](experiment_3_2_embedding_gap/audit)에 표본 수·정규화 점검 결과 |
-| [`experiment_3_3_typo_recovery`](experiment_3_3_typo_recovery) | 모델은 오타를 복원하는가? | 이웃 단어·무관한 단어·발음·토큰화를 통제한 실험. 설계와 결과는 [README](experiment_3_3_typo_recovery/README.md), 분석 전에 고정한 판정 기준은 [PLAN](experiment_3_3_typo_recovery/PLAN.md) |
+| `clean` | 한옥 | 기준 |
+| `nonword1` | 한엑 | 자모 1개 오타 |
+| `neighbor` | 한약 | 같은 자리를 바꾼 **실제 다른 단어** |
+| `phono` | 하녹 | 소리 나는 대로 쓴 오타 |
+| `phono_ctrl` | 학록 | `phono`와 같은 자리·같은 개수를 무작위로 바꾼 오타 |
+| `resplit` | 한옥 (토큰만 더 쪼갬) | 철자 손상 없이 토큰 단편화만 |
+| `keyb`, `split` | 한욕, ㅎㅏㄴ옥 | 인접키(94단어), 자모 분리 |
+| `unrelated`, `unrel_typo` | 난관, 한관 | 무관한 단어, 무관한 단어의 오타 |
 
-## 실행
+- **KL** (주 지표): 단어 *뒤*의 동일한 토큰(최대 12개)에서 KL(p_clean ‖ p_조건)의 평균. 낮을수록 원문처럼 동작한다.
+- **복원율** = 1 − KL(조건) / KL(`unrel_typo`). 0이면 원래 단어의 정보가 없고, 1이면 원문과 같다.
+- **식별률**: 중심화 코사인으로 가장 가까운 후보 단어가 원래 단어인 비율(틀 문장 4개 평균).
+
+모델: Qwen3-0.6B, Qwen3-1.7B, kanana-1.5-2.1b-base. KLUE-RoBERTa는 식별률과 gap만.
+
+### 확인적 결과
+
+KL 차이(음수면 예측 방향), Holm 보정 p, 단어 단위 대응 부트스트랩 10,000회, n = 173.
+
+| 가설 | Qwen3-0.6B | Qwen3-1.7B | Kanana-2.1B | 판정 |
+|---|---|---|---|---|
+| H1 `nonword1` < `unrel_typo` | −.050 (p<.001) | −.069 (p<.001) | −.118 (p<.001) | 지지 (3/3) |
+| H2 `nonword1` < `neighbor` | −.024 (p=.014) | −.056 (p<.001) | −.109 (p<.001) | 지지 (3/3), **아래 해석 주의** |
+| H3 `phono` < `phono_ctrl` | +.001 (p=.93) | +.014 (p=.29) | −.013 (p=.25) | 지지되지 않음 (0/3) |
+| H4 `resplit` < `nonword1` | **+.045 (p=.014, 반대 방향)** | −.036 (p=.12) | −.102 (p<.001) | 혼재 (1/3) |
+
+![조건별 복원율](experiment_3_3_typo_recovery/outputs/plots/fig1_recovery.png)
+
+### 해석과 사후 분석
+
+#### gap 감소는 복원이 아니다 (탐색적, Exp 3.2에 대한 답)
+
+맨 위 그림에서 1번 레이어 이후의 최댓값부터 마지막 레이어까지 raw gap이 줄어든 비율이다.
+
+| | 오타 (`nonword1`) | 실제 다른 단어 (`neighbor`) | 무관한 단어 (`unrelated`) |
+|---|---|---|---|
+| Qwen3-0.6B | 65% | 69% | 73% |
+| Qwen3-1.7B | 68% | 73% | 76% |
+| Kanana-2.1B | 43% | 44% | 50% |
+| KLUE-RoBERTa | 52% | 76% | 77% |
+
+후반 레이어에서 모든 표현이 비슷한 방향으로 모이는 성질(anisotropy)만으로도 이런 감소가 생긴다.
+gap을 쓰려면 무관한 단어와 실제 이웃 단어의 gap을 함께 보고해야 한다.
+Exp 3.2 자체의 통계 문제는 위 [점검 결과](#점검-결과)에 정리했다.
+
+#### H2가 통과해도 "오타 복원"은 아니다 (사후)
+
+> **재검증 중.** 이웃 단어에 뜻이 가까운 쌍(창업자/창업주 등)이 섞여 있어 아래 결론은 보류한다.
+
+H2의 차이는 "모델이 비단어에는 원래 덜 흔들린다"는 일반 효과로도 생긴다(무관한 비단어의 KL이 무관한 실제 단어보다 낮다).
+그래서 원래 단어와 겹쳐서 얻는 이득을 비단어와 실제 단어에서 따로 구해 비교했다. 오타 고유의 복원이 있다면 0보다 커야 한다.
+
+| 이득의 차이 (비단어 − 실제 단어) | Qwen3-0.6B | Qwen3-1.7B | Kanana-2.1B |
+|---|---|---|---|
+| KL 차이 척도 | −.020 [−.044, +.005] | −.028 [−.075, +.019] | −.016 [−.053, +.022] |
+| 복원율(비율) 척도 | −.037 [−.129, +.053] | −.024 [−.129, +.084] | +.076 [−.004, +.159] |
+
+어느 모델에서도 0보다 크다고 할 수 없다. 다만 Kanana의 비율 척도는 경계선(p=.06)이라, 한국어 특화 모델에 약한 복원이 있을 가능성은 남는다.
+식별률에서도 `neighbor`가 `nonword1`과 비슷하거나 높다.
+
+#### 발음 오타: 초기 레이어에서는 알아보지만 출력에는 이어지지 않는다 (탐색·사후)
+
+![레이어별 식별률](experiment_3_3_typo_recovery/outputs/plots/fig2_identification.png)
+
+3번 레이어에서 `phono` 대 `phono_ctrl` 식별률은 Qwen3-1.7B .50 대 .24, Kanana .74 대 .36이다. Qwen3-0.6B에서는 차이가 작다.
+Kanana의 이점은 거의 모든 레이어에서 유지된다. 그런데 출력 KL에서는 차이가 확인되지 않는다(H3).
+Kanana는 `phono`의 토큰이 평균 0.4개 더 많아 불리하다. 토큰 수가 같은 83쌍만 보면 `phono`가 유리하지만(−.039, 보정 전 p=.006),
+전체 단어에서 토큰 수를 회귀로 보정하면 유의하지 않다(−.024 [−.053, +.003]).
+
+**이 이점은 발음 때문인가?** 후속 통제([`PLAN.md`](experiment_3_3_typo_recovery/PLAN.md)의 "후속 1", 실행 전에 판정 기준을 커밋)로 확인했다.
+발음과 일치하는 경음 표기(학교→학꾜, `rule`)와 자모 변화는 같지만 발음과 다른 경음 표기(사고→사꼬, `norule`)를 115단어씩 비교했다.
+값은 식별률에서 같은 자리 무작위 자모를 뺀 이점이며, 1–8번 레이어 평균과 95% CI다.
+
+| | `rule` | `norule` | 차이 (발음의 추가 기여) | 사전 기준에 따른 판정 |
+|---|---|---|---|---|
+| Qwen3-0.6B | −.003 [−.074, .067] | +.023 [−.041, .087] | −.026 [−.121, .070] | 이점 자체가 없음 |
+| Qwen3-1.7B | +.161 [.093, .230] | +.062 [−.007, .134] | +.099 [−.000, .196] | 판정 불가 |
+| Kanana-2.1B | +.275 [.214, .337] | +.189 [.133, .248] | +.085 [.001, .167] | 발음 기여를 뒷받침 (경계선) |
+
+Kanana에서는 이점의 약 70%가 발음과 무관한 자리에서도 나온다. 나머지가 발음의 기여일 수 있지만 근거는 약하다.
+신뢰구간 하한이 0에 붙어 있어 모델 3개에 대해 보정하면 유의하지 않고, 보조 지표인 중심화 코사인에서는 어느 모델도 차이가 없다.
+두 그룹이 서로 다른 단어라는 점(`rule` 단어에만 앞 음절 받침이 있다)도 남는 교란이다.
+
+#### 토큰 단편화 (H4, 사후)
+
+`resplit`의 토큰 수가 `nonword1`보다 많은 단어가 있어 완전한 통제가 아니다. 토큰 수가 같은 단어만 보면
+Kanana는 여전히 `resplit`이 낮고(−.122 [−.180, −.072], 59쌍), Qwen 두 모델은 유의하지 않다(35쌍).
+Qwen3-0.6B의 역전은 일부 단어가 끌고 간 결과라 견고하지 않다(같은 자료의 윌콕슨 검정 p=.08).
+
+#### 활성 패칭 (탐색적)
+
+![패칭](experiment_3_3_typo_recovery/outputs/plots/fig4_patching.png)
+
+오타 문장의 명사 마지막 토큰에 원문의 활성을 넣으면 3–6번 레이어에서 KL의 75–93%가 사라진다.
+12–18번 레이어를 지나면 효과가 조사 토큰으로 옮겨간다. 이 양상은 `neighbor`에서도 같아서, 오타 전용 처리 경로라고 볼 근거는 없다.
+
+## 한계
+
+- 모델은 0.6–2.1B 세 개뿐이다. 더 큰 모델에서 복원이 나타날 수 있다.
+- 오타는 규칙으로 만든 합성 오타이고, `phono` 자극의 2/3가 경음화다. 다른 음운 규칙은 표본이 작다(연음 34, 비음화 12).
+- "효과 없음"의 신뢰구간이 좁지 않다. 예컨대 H3는 오타 이득(H1)의 약 1/3 크기까지는 배제하지 못한다.
+- `neighbor`에는 한자어 형태소를 공유하는 단어가 있어(한옥–한약) 의미도 일부 가까울 수 있다.
+- KLUE 문장은 모델의 학습 데이터에 들어 있을 수 있다.
+- 식별률에서 `neighbor` 조건은 자기 자신을 후보에서 빼므로 `nonword1`보다 조금 쉽다.
+
+## 재현 (Exp 3.3)
 
 ```bash
 cd experiment_3_3_typo_recovery
 pip install -r requirements.txt
-bash scripts/run_all.sh     # 중단해도 이어서 실행된다. GPU 없이도 가능
+bash scripts/run_all.sh        # CPU 4코어 약 3.5시간, 모델 디스크 약 45GB. 중단해도 이어서 실행된다
 pytest tests
 ```
 
-Exp 3.2의 원본 데이터셋(`korean_typo_synthetic_8cat_4000.csv`)은 레포에 없어서, 다시 돌리려면
-`experiment_3_2_embedding_gap/data/`에 직접 넣어야 한다. Exp 3.3의 자극은 스크립트가 공개 데이터로 만든다.
+| `experiment_3_3_typo_recovery/outputs/` | 내용 |
+|---|---|
+| `confirmatory_tests.csv` | H1–H4 |
+| `recovery_by_condition.csv` | 조건별 KL·복원율 |
+| `lexicality_did.csv`, `h3_breakdown.csv`, `h4_sensitivity.csv` | 사후 분석 |
+| `lexicon_by_layer.csv`, `lexicon_contrasts.csv` | 레이어별 식별률·gap, 동시 신뢰대 |
+| `tense_control.csv` | 후속 1 (경음 통제) |
+| `patching_summary.csv`, `gap_kl_correlation.csv` | 패칭, gap–KL 상관 |
+
+자극 문장(`data/`)은 KLUE(CC BY-SA 4.0)에서 생성하며 레포에는 넣지 않았다.
+
+## 관련 연구
+
+- [arXiv 2608.30229](https://arxiv.org/abs/2608.30229): KMMLU에 자모 오타를 넣어 정확도 하락과 은닉상태의 오타 *탐지*를 보였다. 복원 여부, 발음 오타, 이웃 단어 통제는 다루지 않는다.
+- [Kaplan et al. 2024](https://arxiv.org/abs/2410.05864): 영어에서 오타 단어의 약 40%가 중간 레이어에서 원래 단어로 식별된다고 보고했다. 읽은 범위에서는 실제 이웃 단어 통제가 없었다. 위 결과는 그 통제가 결론을 바꿀 수 있음을 시사한다.
+- [arXiv 2502.19669](https://arxiv.org/abs/2502.19669): 오타 처리에 관여하는 뉴런·헤드를 토큰 수를 통제해 분석했다.
+- "Close or Cloze?" (COLING 2025): 본문을 확인하지 못했다. 발음 오타 결과의 새로움을 주장하기 전에 확인해야 한다.
 
 ## 데이터와 모델
 
 - 문장: [KLUE](https://huggingface.co/datasets/klue/klue) (CC BY-SA 4.0). 의미 유사도: [한국어 위키백과](https://huggingface.co/datasets/wikimedia/wikipedia) (CC BY-SA)
-- 모델: Qwen3, Kanana-1.5, KLUE-RoBERTa. 정확한 이름은 각 실험 README 참고
+- 모델: Qwen3, Kanana-1.5, KLUE-RoBERTa. 정확한 이름은 위 각 실험 참고
