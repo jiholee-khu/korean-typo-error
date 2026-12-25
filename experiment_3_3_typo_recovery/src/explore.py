@@ -45,6 +45,7 @@ def fig_recovery(root, plots):
             ax.annotate(f"{r.recovery:.2f}", (r.recovery, yy), xytext=(0, 6), textcoords="offset points",
                         ha="center", fontsize=7, color=INK)
         ax.set_yticks(y, [LABEL[o] for o in order])
+        ax.set_ylim(-.6, len(order) - .3)
         ax.set_title(NAMES[m])
         grid(ax, "x")
     fig.supxlabel("Recovery = 1 - KL(condition) / KL(typo of unrelated word); bars: 95% bootstrap CI over words",
@@ -75,6 +76,8 @@ def layer_table(root, rng):
                 tests += [{"model": m, "metric": met, "a": a, "b": b, "layer": l, "diff": obs[l],
                            "sim_lo": obs[l] - crit * se[l], "sim_hi": obs[l] + crit * se[l]} for l in range(len(obs))]
     out, tests = pd.DataFrame(out), pd.DataFrame(tests)
+    if not len(out):
+        return out, tests
     out.to_csv(f"{root}/lexicon_by_layer.csv", index=False, float_format="%.5g")
     tests.to_csv(f"{root}/lexicon_contrasts.csv", index=False, float_format="%.5g")
     return out, tests
@@ -136,15 +139,20 @@ def patching(root, plots, rng):
 
 
 def gap_vs_kl(root):
-    """자연 문장: 레이어 l의 raw gap이 같은 단어·조건의 KL을 예측하는가 (조건 내 Spearman)."""
+    """자연 문장: 레이어 l의 raw gap이 같은 단어·조건의 KL을 예측하는가 (조건 내 Spearman).
+
+    마지막 레이어 표현은 바로 다음 토큰의 logit을 만들므로 kl_first와의 상관은 거의 자명하다. kl_rest를 본다.
+    """
     rows = []
     for m in LMS:
         p = f"{root}/{m}/sentence_gaps.parquet"
         if not os.path.exists(p):
             continue
-        d = pd.read_parquet(p).merge(pd.read_csv(f"{root}/{m}/behavior.csv")[["id", "cond", "kl"]], on=["id", "cond"])
+        d = pd.read_parquet(p).merge(pd.read_csv(f"{root}/{m}/behavior.csv")[["id", "cond", "kl_first", "kl_rest"]],
+                                       on=["id", "cond"])
         for (l, c), g in d[d.cond.isin(["nonword1", "phono", "phono_ctrl", "neighbor"])].groupby(["layer", "cond"]):
-            rows.append({"model": m, "layer": l, "cond": c, "spearman": g.gap.corr(g.kl, method="spearman")})
+            rows.append({"model": m, "layer": l, "cond": c, "rho_kl_first": g.gap.corr(g.kl_first, method="spearman"),
+                         "rho_kl_rest": g.gap.corr(g.kl_rest, method="spearman")})
     t = pd.DataFrame(rows)
     t.to_csv(f"{root}/gap_kl_correlation.csv", index=False, float_format="%.4g")
     return t
@@ -171,6 +179,51 @@ def h3_breakdown(root, stimuli, rng):
     return t
 
 
+def lexicality_did(root, rng):
+    """사후 분석. H2(nonword1 < neighbor)는 '비단어는 원래 KL이 낮다'는 일반 효과로도 생길 수 있다.
+
+    표면 중첩 이득을 비단어/실제 단어에서 각각 구해 비교한다.
+      benefit_nonword = KL(unrel_typo) - KL(nonword1)      # 오타가 원래 단어와 겹쳐서 얻는 이득
+      benefit_real    = KL(unrelated)  - KL(neighbor)      # 다른 실제 단어가 겹쳐서 얻는 이득
+    did > 0 이어야 '오타에만 있는 복원'을 주장할 수 있다.
+    """
+    rows = []
+    for m in LMS:
+        p = f"{root}/{m}/behavior.csv"
+        if not os.path.exists(p):
+            continue
+        d = pd.read_csv(p)
+        for met in ("kl", "kl_first", "kl_rest"):
+            K = d.pivot(index="id", columns="cond", values=met)
+            bn, br = (K.unrel_typo - K.nonword1).to_numpy(), (K.unrelated - K.neighbor).to_numpy()
+            r = paired(bn, br, rng)
+            rows.append({"model": m, "metric": met, "benefit_nonword": bn.mean(), "benefit_real": br.mean(),
+                         "did": r["diff"], "lo": r["lo"], "hi": r["hi"], "p": r["p"], "n": r["n"]})
+    t = pd.DataFrame(rows)
+    t.to_csv(f"{root}/lexicality_did.csv", index=False, float_format="%.4g")
+    return t
+
+
+def h4_sensitivity(root, rng):
+    """resplit은 max(nonword1, clean+1)개 토큰이라 nonword1보다 많을 수 있다 → 토큰 수가 같은 쌍만 재검."""
+    rows = []
+    for m in LMS:
+        p = f"{root}/{m}/behavior.csv"
+        if not os.path.exists(p):
+            continue
+        d = pd.read_csv(p)
+        K, T = d.pivot(index="id", columns="cond", values="kl"), d.pivot(index="id", columns="cond", values="n_span")
+        same = T.resplit == T.nonword1
+        for g, idx in {"all": K.resplit.notna(), "same token count": same, "resplit has more": T.resplit > T.nonword1}.items():
+            x = K.loc[idx, ["resplit", "nonword1", "unrel_typo"]].dropna()
+            if len(x) >= 10:
+                rows.append({"model": m, "subset": g, "kl_resplit": x.resplit.mean(), "kl_nonword1": x.nonword1.mean(),
+                             **paired(x.resplit.to_numpy(), x.nonword1.to_numpy(), rng)})
+    t = pd.DataFrame(rows)
+    t.to_csv(f"{root}/h4_sensitivity.csv", index=False, float_format="%.4g")
+    return t
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="outputs")
@@ -188,6 +241,8 @@ def main():
     patching(a.root, plots, rng)
     gap_vs_kl(a.root)
     print(h3_breakdown(a.root, a.stimuli, rng).round(4).to_string(index=False))
+    print(lexicality_did(a.root, rng).round(4).to_string(index=False))
+    print(h4_sensitivity(a.root, rng).round(4).to_string(index=False))
 
 
 if __name__ == "__main__":

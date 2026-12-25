@@ -11,7 +11,7 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
-from .model_utils import FRAMES, load, load_items, pad
+from .model_utils import FRAMES, load, load_items, pad, run_tails
 
 CONDS = ["clean", "phono", "phono_ctrl", "nonword1", "keyb", "split", "neighbor", "unrelated", "unrel_typo"]
 
@@ -20,7 +20,6 @@ CONDS = ["clean", "phono", "phono_ctrl", "nonword1", "keyb", "split", "neighbor"
 def encode(tok, model, forms, frame, encoder, bs=96):
     """forms → (n, L+1, d) 단어 마지막 토큰 hidden state."""
     dev = next(model.parameters()).device
-    base = model if encoder else model.model
     seqs, last = [], []
     for f in forms:
         text = frame[0] + f + (frame[1] if encoder else "")
@@ -29,13 +28,18 @@ def encode(tok, model, forms, frame, encoder, bs=96):
         k = max(i for i, (s, e) in enumerate(enc["offset_mapping"]) if e > s and s < end)
         seqs.append(enc["input_ids"])
         last.append(k)
+    k = 0 if encoder else len(os.path.commonprefix(seqs))   # causal LM: 공통 prefix는 캐시로 공유
     order = np.argsort([len(s) for s in seqs])
     out = None
     for b in range(0, len(order), bs):
         idx = order[b:b + bs]
-        ids, mask = pad([seqs[i] for i in idx], tok.pad_token_id or 0, dev)
-        hs = base(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
-        pos = torch.tensor([last[i] for i in idx], device=dev)
+        if k:
+            hs = run_tails(model, seqs[0][:k], [seqs[i][k:] for i in idx], tok.pad_token_id or 0,
+                           output_hidden_states=True)[1].hidden_states
+        else:
+            ids, mask = pad([seqs[i] for i in idx], tok.pad_token_id or 0, dev)
+            hs = model(input_ids=ids, attention_mask=mask, output_hidden_states=True).hidden_states
+        pos = torch.tensor([last[i] - k for i in idx], device=dev)
         v = torch.stack([h[torch.arange(len(idx)), pos] for h in hs], 1).float().cpu().numpy()
         if out is None:
             out = np.empty((len(forms),) + v.shape[1:], np.float32)
