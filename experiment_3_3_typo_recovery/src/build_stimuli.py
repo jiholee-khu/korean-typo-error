@@ -110,8 +110,9 @@ class Builder:
                     self.by_key[(i, s, str(d))].append(w)
 
     def is_nonword(self, w):
-        if self.forms.get(w, 0) > 0:
-            return False
+        return not self.forms.get(w, 0) and self.is_nonword_shape(w)
+
+    def is_nonword_shape(self, w):
         t = self.kiwi.tokenize(w)
         if len(t) == 1:
             return t[0].tag not in ("NNG", "NNP", "NNB", "NP", "NR", "MAG", "MM", "IC")

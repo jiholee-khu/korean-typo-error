@@ -1,5 +1,5 @@
 #!/bin/bash
-# Exp 3.3 전체 실행. GPU가 있으면 자동 사용하고, CPU 4코어에서는 약 7.5시간 걸린다 (모델 디스크 약 45GB).
+# Exp 3.3 전체 실행. GPU가 있으면 자동 사용하고, CPU 4코어에서는 약 10시간 걸린다 (모델 디스크 약 45GB).
 # 다시 계산하려면 해당 outputs 파일을 지우고 실행한다.
 # Usage: bash scripts/run_all.sh   (HF_HOME은 원하는 캐시 경로로 미리 export)
 set -e
@@ -58,6 +58,15 @@ for l in ko en; do
   done
 done
 
+# 후속 5: 헷갈리는 글자로 바뀐 실제 단어 (PLAN.md 참고). 후속 2와 같은 모델 4개
+[ -f data/stimuli_confusable.jsonl ] || python -m src.build_confusable
+for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
+         "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
+  set -- $m
+  [ -f "outputs/confusable/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_confusable.jsonl \
+    --conds clean similar random unrelated --out_dir "outputs/confusable/$2"
+done
+
 python -m src.analyze
 python -m src.explore
 python -m src.analyze_tense
@@ -67,4 +76,6 @@ python -m src.analyze_english
 python -m src.posthoc_english
 python -m src.analyze_real
 python -m src.posthoc_real
+python -m src.analyze_confusable
+python -m src.posthoc_confusable
 echo "[$(date +%T)] done"
