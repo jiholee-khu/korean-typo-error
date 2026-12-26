@@ -58,6 +58,15 @@ for l in ko en; do
   done
 done
 
+# 후속 5: 헷갈리는 글자로 바뀐 실제 단어 (PLAN.md 참고). 후속 2와 같은 모델 4개
+[ -f data/stimuli_confusable.jsonl ] || python -m src.build_confusable
+for m in "kakaocorp/kanana-1.5-2.1b-base kanana_2_1b" "Qwen/Qwen3-1.7B-Base qwen3_1_7b_base" \
+         "kakaocorp/kanana-1.5-8b-base kanana_8b" "Qwen/Qwen3-8B-Base qwen3_8b_base"; do
+  set -- $m
+  [ -f "outputs/confusable/$2/behavior.csv" ] || python -m src.run_layerwise --model "$1" --stimuli data/stimuli_confusable.jsonl \
+    --conds clean similar random unrelated --out_dir "outputs/confusable/$2"
+done
+
 python -m src.analyze
 python -m src.explore
 python -m src.analyze_tense
@@ -67,4 +76,5 @@ python -m src.analyze_english
 python -m src.posthoc_english
 python -m src.analyze_real
 python -m src.posthoc_real
+python -m src.analyze_confusable
 echo "[$(date +%T)] done"
