@@ -1,0 +1,85 @@
+check,model,n,est,lo,hi,lo90,hi90,p
+similar-letter effect: typo - real word,qwen3_1_7b_base,531,0.0187,-0.06203,0.09686,-0.04825,0.08496,0.6353
+"typo forms not attested: similar-letter effect, typos",qwen3_1_7b_base,272,0.01129,-0.07606,0.1056,-0.06205,0.09195,0.8157
+"same number of tokens, similar and random: similar-letter effect, typos",qwen3_1_7b_base,368,-0.008198,-0.08408,0.07176,-0.0718,0.05838,0.8501
+"same number of tokens, similar and random: typo - real word",qwen3_1_7b_base,295,0.06032,-0.04799,0.1692,-0.03147,0.1512,0.2812
+"real typos, sound, vowels",qwen3_1_7b_base,46,-0.2876,-0.4836,-0.07911,-0.453,-0.1127,0.006199
+"real typos, sound, consonants",qwen3_1_7b_base,52,-0.3484,-0.508,-0.1593,-0.4847,-0.1945,0.0009999
+"real typos, key",qwen3_1_7b_base,213,-0.1192,-0.2139,-0.01529,-0.1991,-0.03197,0.0266
+"real typos, other",qwen3_1_7b_base,73,0.01189,-0.2746,0.3703,-0.2384,0.3088,0.9971
+substitutions: real typos / synthetic - 1,qwen3_1_7b_base,384,-0.1442,-0.2273,-0.05131,-0.2164,-0.06753,0.0038
+substitutions: expected from rule-made typos,qwen3_1_7b_base,384,-0.02942,-0.08081,0.02817,-0.07245,0.01898,0.317
+substitutions: real minus expected,qwen3_1_7b_base,384,-0.1148,-0.2163,-0.0115,-0.2004,-0.029,0.033
+"substitutions: derived typo-specific benefit, as before",qwen3_1_7b_base,600,0.07376,-0.02606,0.1687,-0.01145,0.154,0.1518
+"substitutions: derived typo-specific benefit, real words also changed to confusable letters",qwen3_1_7b_base,600,0.04435,-0.06217,0.1478,-0.04418,0.1313,0.393
+noun substitutions: real typos / synthetic - 1,qwen3_1_7b_base,196,-0.2007,-0.2816,-0.1135,-0.269,-0.128,0.0002
+noun substitutions: expected from rule-made typos,qwen3_1_7b_base,196,-0.03291,-0.08627,0.02761,-0.0783,0.01769,0.2906
+noun substitutions: real minus expected,qwen3_1_7b_base,196,-0.1677,-0.2683,-0.06712,-0.2529,-0.08308,0.0009999
+"noun substitutions: derived typo-specific benefit, as before",qwen3_1_7b_base,600,0.1211,0.02228,0.213,0.04013,0.1986,0.0136
+"noun substitutions: derived typo-specific benefit, real words also changed to confusable letters",qwen3_1_7b_base,600,0.09283,-0.008976,0.1939,0.006763,0.1769,0.07599
+similar-letter effect: typo - real word,qwen3_8b_base,531,0.07944,-0.001423,0.1588,0.01187,0.1461,0.05499
+"typo forms not attested: similar-letter effect, typos",qwen3_8b_base,272,0.02276,-0.05425,0.1069,-0.04231,0.09221,0.5677
+"same number of tokens, similar and random: similar-letter effect, typos",qwen3_8b_base,368,0.03536,-0.02615,0.1003,-0.01661,0.08993,0.264
+"same number of tokens, similar and random: typo - real word",qwen3_8b_base,295,0.09278,-0.01648,0.2024,0.001173,0.1828,0.09659
+"real typos, sound, vowels",qwen3_8b_base,46,-0.3873,-0.5787,-0.1726,-0.5522,-0.2084,0.0014
+"real typos, sound, consonants",qwen3_8b_base,52,-0.5432,-0.6913,-0.3609,-0.6699,-0.3936,0.0002
+"real typos, key",qwen3_8b_base,213,-0.08751,-0.1862,0.02308,-0.1725,0.00413,0.1174
+"real typos, other",qwen3_8b_base,73,-0.08604,-0.2717,0.09743,-0.2408,0.06878,0.3772
+substitutions: real typos / synthetic - 1,qwen3_8b_base,384,-0.1999,-0.278,-0.1195,-0.2656,-0.1323,0.0004
+substitutions: expected from rule-made typos,qwen3_8b_base,384,0.001824,-0.04205,0.05172,-0.03539,0.04333,0.9109
+substitutions: real minus expected,qwen3_8b_base,384,-0.2017,-0.2936,-0.1095,-0.2784,-0.1239,0.0002
+"substitutions: derived typo-specific benefit, as before",qwen3_8b_base,600,0.1885,0.09716,0.279,0.1118,0.2635,0.0004
+"substitutions: derived typo-specific benefit, real words also changed to confusable letters",qwen3_8b_base,600,0.1336,0.03584,0.2324,0.05234,0.2146,0.006999
+noun substitutions: real typos / synthetic - 1,qwen3_8b_base,196,-0.1833,-0.2765,-0.08145,-0.2607,-0.09809,0.0004
+noun substitutions: expected from rule-made typos,qwen3_8b_base,196,-0.001496,-0.04592,0.04979,-0.03912,0.04081,0.9747
+noun substitutions: real minus expected,qwen3_8b_base,196,-0.1818,-0.2885,-0.07203,-0.2704,-0.08824,0.0009999
+"noun substitutions: derived typo-specific benefit, as before",qwen3_8b_base,600,0.1751,0.0702,0.2716,0.0887,0.2572,0.0016
+"noun substitutions: derived typo-specific benefit, real words also changed to confusable letters",qwen3_8b_base,600,0.1171,0.006903,0.2221,0.02595,0.2049,0.0388
+similar-letter effect: typo - real word,kanana_2_1b,531,-0.0849,-0.167,-0.003547,-0.1524,-0.0176,0.041
+"typo forms not attested: similar-letter effect, typos",kanana_2_1b,272,-0.1221,-0.1885,-0.05345,-0.1775,-0.06428,0.0007999
+"same number of tokens, similar and random: similar-letter effect, typos",kanana_2_1b,351,-0.1157,-0.1849,-0.0438,-0.173,-0.05409,0.0024
+"same number of tokens, similar and random: typo - real word",kanana_2_1b,293,-0.1049,-0.2124,0.002448,-0.1952,-0.01449,0.05539
+"real typos, sound, vowels",kanana_2_1b,46,-0.8127,-0.8889,-0.6971,-0.8801,-0.7186,0.0002
+"real typos, sound, consonants",kanana_2_1b,52,-0.604,-0.7518,-0.4277,-0.7329,-0.455,0.0002
+"real typos, key",kanana_2_1b,213,-0.3385,-0.4464,-0.2277,-0.4297,-0.2442,0.0002
+"real typos, other",kanana_2_1b,73,-0.1932,-0.3392,-0.03265,-0.3161,-0.05961,0.018
+substitutions: real typos / synthetic - 1,kanana_2_1b,384,-0.4252,-0.5019,-0.3459,-0.4912,-0.3582,0.0002
+substitutions: expected from rule-made typos,kanana_2_1b,384,-0.1258,-0.1758,-0.06995,-0.1681,-0.07825,0.0004
+substitutions: real minus expected,kanana_2_1b,384,-0.2994,-0.3969,-0.2068,-0.381,-0.2216,0.0002
+"substitutions: derived typo-specific benefit, as before",kanana_2_1b,600,0.3216,0.2444,0.3989,0.2567,0.3877,0.0002
+"substitutions: derived typo-specific benefit, real words also changed to confusable letters",kanana_2_1b,600,0.2726,0.1882,0.3581,0.2029,0.3444,0.0002
+noun substitutions: real typos / synthetic - 1,kanana_2_1b,196,-0.3991,-0.4959,-0.2969,-0.4803,-0.314,0.0002
+noun substitutions: expected from rule-made typos,kanana_2_1b,196,-0.1288,-0.1829,-0.06811,-0.1747,-0.07704,0.0004
+noun substitutions: real minus expected,kanana_2_1b,196,-0.2703,-0.3859,-0.156,-0.3684,-0.1736,0.0002
+"noun substitutions: derived typo-specific benefit, as before",kanana_2_1b,600,0.302,0.2098,0.3903,0.2246,0.3768,0.0002
+"noun substitutions: derived typo-specific benefit, real words also changed to confusable letters",kanana_2_1b,600,0.2472,0.1489,0.344,0.1655,0.3279,0.0002
+similar-letter effect: typo - real word,kanana_8b,531,-0.1404,-0.2248,-0.0587,-0.2115,-0.07087,0.0014
+"typo forms not attested: similar-letter effect, typos",kanana_8b,272,-0.1437,-0.2227,-0.05813,-0.2106,-0.07281,0.0018
+"same number of tokens, similar and random: similar-letter effect, typos",kanana_8b,351,-0.1799,-0.245,-0.1103,-0.2344,-0.1223,0.0002
+"same number of tokens, similar and random: typo - real word",kanana_8b,293,-0.1239,-0.2272,-0.01975,-0.2114,-0.03631,0.0218
+"real typos, sound, vowels",kanana_8b,46,-0.8367,-0.8921,-0.7437,-0.8842,-0.7636,0.0002
+"real typos, sound, consonants",kanana_8b,52,-0.6036,-0.758,-0.4059,-0.7379,-0.442,0.0002
+"real typos, key",kanana_8b,213,-0.4314,-0.5205,-0.3401,-0.507,-0.3552,0.0002
+"real typos, other",kanana_8b,73,-0.2182,-0.3835,-0.0402,-0.3581,-0.07014,0.0182
+substitutions: real typos / synthetic - 1,kanana_8b,384,-0.4778,-0.5492,-0.4035,-0.537,-0.4164,0.0002
+substitutions: expected from rule-made typos,kanana_8b,384,-0.1898,-0.2412,-0.1304,-0.2333,-0.1402,0.0002
+substitutions: real minus expected,kanana_8b,384,-0.288,-0.3801,-0.198,-0.3654,-0.2134,0.0002
+"substitutions: derived typo-specific benefit, as before",kanana_8b,600,0.4014,0.3319,0.4723,0.3429,0.4606,0.0002
+"substitutions: derived typo-specific benefit, real words also changed to confusable letters",kanana_8b,600,0.3498,0.273,0.4298,0.2858,0.4169,0.0002
+noun substitutions: real typos / synthetic - 1,kanana_8b,196,-0.4658,-0.5583,-0.3697,-0.5433,-0.3859,0.0002
+noun substitutions: expected from rule-made typos,kanana_8b,196,-0.1945,-0.2489,-0.1306,-0.2404,-0.141,0.0002
+noun substitutions: real minus expected,kanana_8b,196,-0.2713,-0.3832,-0.1621,-0.3667,-0.1812,0.0002
+"noun substitutions: derived typo-specific benefit, as before",kanana_8b,600,0.3935,0.3125,0.4731,0.3261,0.4602,0.0002
+"noun substitutions: derived typo-specific benefit, real words also changed to confusable letters",kanana_8b,600,0.337,0.2501,0.4267,0.2633,0.4113,0.0002
+"delta_similar, 8B: Kanana - Qwen3",,531,0.1573,0.08783,0.23,0.09853,0.2181,0.0002
+"similarity_typo, 8B: Kanana - Qwen3",,531,-0.2147,-0.2863,-0.1427,-0.2748,-0.1544,0.0002
+"delta_random, 8B: Kanana - Qwen3",,531,0.002295,-0.06656,0.07354,-0.05607,0.06326,0.9269
+"delta_similar, small: Kanana - Qwen3",,531,0.05591,-0.01115,0.1254,-0.0008275,0.1148,0.1066
+"similarity_typo, small: Kanana - Qwen3",,531,-0.1048,-0.1765,-0.03366,-0.165,-0.04493,0.0046
+"delta_random, small: Kanana - Qwen3",,531,-0.02337,-0.0982,0.05455,-0.08627,0.04151,0.5465
+"delta_similar, Kanana: 8B - small",,531,0.06912,0.01682,0.1221,0.02603,0.1134,0.008199
+"similarity_typo, Kanana: 8B - small",,531,-0.06206,-0.1166,-0.008123,-0.1079,-0.01617,0.0264
+"delta_random, Kanana: 8B - small",,531,0.03866,-0.02099,0.09899,-0.01003,0.08904,0.1902
+"delta_similar, Qwen3: 8B - small",,531,-0.03223,-0.103,0.0395,-0.09056,0.02753,0.3612
+"similarity_typo, Qwen3: 8B - small",,531,0.04785,-0.02226,0.1171,-0.01121,0.1066,0.1824
+"delta_random, Qwen3: 8B - small",,531,0.01299,-0.05771,0.08182,-0.04616,0.07164,0.7299

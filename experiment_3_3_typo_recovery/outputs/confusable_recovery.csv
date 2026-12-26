@@ -1,0 +1,17 @@
+model,side,cond,benefit,lo,hi,kl,kl_unrelated
+qwen3_1_7b_base,typo,similar,0.2641,0.2171,0.3095,0.1692,0.2299
+qwen3_1_7b_base,typo,random,0.2411,0.1932,0.2873,0.1745,0.2299
+qwen3_1_7b_base,word,similar,0.2021,0.1559,0.2464,0.2126,0.2665
+qwen3_1_7b_base,word,random,0.161,0.1066,0.2128,0.2236,0.2665
+qwen3_8b_base,typo,similar,0.2625,0.2154,0.3088,0.2046,0.2774
+qwen3_8b_base,typo,random,0.2753,0.2297,0.3195,0.2011,0.2774
+qwen3_8b_base,word,similar,0.2328,0.1837,0.279,0.2609,0.34
+qwen3_8b_base,word,random,0.1822,0.1283,0.235,0.2781,0.34
+kanana_2_1b,typo,similar,0.3478,0.3043,0.3914,0.1875,0.2875
+kanana_2_1b,typo,random,0.2459,0.196,0.2963,0.2168,0.2875
+kanana_2_1b,word,similar,0.2299,0.1829,0.2753,0.2992,0.3885
+kanana_2_1b,word,random,0.1892,0.1382,0.2393,0.315,0.3885
+kanana_8b,typo,similar,0.445,0.403,0.4851,0.1743,0.314
+kanana_8b,typo,random,0.3087,0.2593,0.356,0.2171,0.314
+kanana_8b,word,similar,0.2579,0.2125,0.3022,0.3158,0.4256
+kanana_8b,word,random,0.2133,0.1613,0.263,0.3348,0.4256

@@ -1,6 +1,7 @@
 import json
 import os
 
+import numpy as np
 import pytest
 
 from src.build_confusable import kind, put
@@ -33,3 +34,16 @@ def test_both_sides_get_the_same_letter_changes():
             assert len(slot_diff(f["clean"], f["unrelated"])) >= 3 and it["prefix"].endswith(" ")
             assert [decompose(f[c])[i][s] for c in ("clean", "similar", "random")] == [w["x"], w["y"], w["z"]]
         assert kind(w["x"], w["y"]) == w["kind"] and kind(w["x"], w["z"]) == "other"
+
+
+@pytest.mark.parametrize("clean,typo,k", [("세금", "새금", "sound, vowels"), ("단추", "단주", "sound, consonants"), ("단계", "당계", "key"), ("가구", "마구", "other")])
+def test_label_of_a_real_typo(clean, typo, k):
+    from src.posthoc_confusable import label, pair_of
+    assert label(*pair_of(clean, typo)) == k
+
+
+def test_ratio():
+    from src.posthoc_confusable import ratio
+    z = np.array([[1., 2.], [2., 2.]])
+    est, bs = ratio(z, np.array([[2, 0], [0, 2], [1, 1]]))
+    assert est == -.25 and bs.tolist() == [-.5, 0, -.25]
