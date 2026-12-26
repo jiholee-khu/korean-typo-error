@@ -1,0 +1,25 @@
+measure,model,n,est,lo,hi,lo90,hi90,p
+original (in context),qwen3_1_7b_base,476,0.02101,0.008403,0.03571,0.0105,0.03361,0.0002
+"other word, same distance",qwen3_1_7b_base,476,0,0,0,0,0,1
+original (out of context),qwen3_1_7b_base,476,0,0,0,0,0,1
+"correct spelling, split (out of context)",qwen3_1_7b_base,476,0.1134,0.08613,0.1429,0.09034,0.1387,0.0002
+context gain: in - out of context,qwen3_1_7b_base,476,0.02101,0.008403,0.03571,0.0105,0.03361,0.0002
+in context - other word,qwen3_1_7b_base,476,0.02101,0.008403,0.03571,0.0105,0.03361,0.0002
+original (in context),qwen3_8b_base,476,0.02311,0.0105,0.03782,0.01261,0.03571,0.0002
+"other word, same distance",qwen3_8b_base,476,0.0105,0.002101,0.02101,0.004202,0.01891,0.015
+original (out of context),qwen3_8b_base,476,0.03361,0.01891,0.05042,0.02101,0.04832,0.0002
+"correct spelling, split (out of context)",qwen3_8b_base,476,0.4727,0.4286,0.5168,0.4349,0.5105,0.0002
+context gain: in - out of context,qwen3_8b_base,476,-0.0105,-0.03151,0.0105,-0.02731,0.008403,0.3846
+in context - other word,qwen3_8b_base,476,0.01261,-0.004202,0.02941,-0.002101,0.02731,0.1552
+original (in context),kanana_2_1b,476,0.03571,0.01891,0.05252,0.02311,0.05042,0.0002
+"other word, same distance",kanana_2_1b,476,0.004202,0,0.0105,0,0.0105,0.264
+original (out of context),kanana_2_1b,476,0.0105,0.002101,0.02101,0.004202,0.01891,0.014
+"correct spelling, split (out of context)",kanana_2_1b,476,0.4286,0.3845,0.4727,0.3908,0.4664,0.0002
+context gain: in - out of context,kanana_2_1b,476,0.02521,0.006303,0.04412,0.0105,0.04202,0.0122
+in context - other word,kanana_2_1b,476,0.03151,0.01471,0.05042,0.01681,0.04622,0.0002
+original (in context),kanana_8b,476,0.1597,0.1282,0.1933,0.1324,0.187,0.0002
+"other word, same distance",kanana_8b,476,0.04622,0.02731,0.06513,0.03151,0.06303,0.0002
+original (out of context),kanana_8b,476,0.1197,0.09034,0.1492,0.09454,0.145,0.0002
+"correct spelling, split (out of context)",kanana_8b,476,0.9748,0.9601,0.9874,0.9622,0.9853,0.0002
+context gain: in - out of context,kanana_8b,476,0.03992,-0.002101,0.08403,0.004202,0.07773,0.07199
+in context - other word,kanana_8b,476,0.1134,0.07563,0.1534,0.08193,0.1471,0.0002

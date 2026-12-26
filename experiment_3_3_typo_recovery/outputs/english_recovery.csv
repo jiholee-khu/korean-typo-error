@@ -1,0 +1,13 @@
+model,cond,overlap_benefit,lo,hi
+qwen3_1_7b_base,nonword1,0.1962,0.155,0.2359
+qwen3_1_7b_base,neighbor,0.06864,0.03416,0.1013
+qwen3_1_7b_base,neighbor_split,0.1343,0.1014,0.1664
+qwen3_8b_base,nonword1,0.2768,0.2401,0.3135
+qwen3_8b_base,neighbor,0.09495,0.05854,0.1308
+qwen3_8b_base,neighbor_split,0.1523,0.1186,0.1868
+kanana_2_1b,nonword1,0.1998,0.1605,0.238
+kanana_2_1b,neighbor,0.0695,0.03237,0.1061
+kanana_2_1b,neighbor_split,0.1196,0.08242,0.1562
+kanana_8b,nonword1,0.2808,0.242,0.3174
+kanana_8b,neighbor,0.1238,0.0858,0.1617
+kanana_8b,neighbor_split,0.1843,0.1456,0.2212

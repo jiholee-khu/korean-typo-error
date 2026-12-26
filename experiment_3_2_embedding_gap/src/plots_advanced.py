@@ -32,6 +32,7 @@ CAT_EN = {
     "음성인식/자동생성 오류": "ASR (C5)",
 }
 CATS_KO = ["자모 교란", "음운 변동", "시각적 유사/오타자", "구어체 축약", "음성인식/자동생성 오류"]
+MODEL_LABELS = {"klue/roberta-base": "KLUE-RoBERTa"}
 PALETTE = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3"]
 
 
@@ -59,6 +60,12 @@ def _setup():
 
 def _label(ko: str) -> str:
     return CAT_EN.get(ko, ko)
+
+
+def _title(text: str, model_name: str) -> str:
+    """Append the model name to a figure title."""
+    label = MODEL_LABELS.get(model_name, model_name.split("/")[-1])
+    return f"{text}  ({label})" if label else text
 
 
 def _save(fig, path: str):
@@ -95,7 +102,7 @@ def plot_heatmap_layer_category(
     ax.set_xticklabels(range(0, num_layers + 1, 4))
     ax.set_yticks(range(len(cats)))
     ax.set_yticklabels([_label(c) for c in cats])
-    ax.set_xlabel("Layer index  (0 = embedding, 1–28 = transformer)")
+    ax.set_xlabel(f"Layer index  (0 = embedding, 1–{num_layers} = transformer)")
     ax.set_title(f"Layer-wise Embedding Gap Heatmap  [{rep_type}]")
     ax.grid(False)
 
@@ -122,6 +129,7 @@ def plot_gap_trajectory_ci(
     output_dir: str,
     rep_types: Optional[List[str]] = None,
     num_layers: int = 28,
+    model_name: str = "",
 ) -> None:
     _setup()
     if rep_types is None:
@@ -155,7 +163,7 @@ def plot_gap_trajectory_ci(
         if rep == rep_types[0]:
             ax.legend(loc="upper right", framealpha=0.85)
 
-    fig.suptitle("Layer-wise Gap Trajectory with Std Band  (Qwen3-1.7B)", y=1.01, fontsize=13)
+    fig.suptitle(_title("Layer-wise Gap Trajectory with Std Band", model_name), y=1.01, fontsize=13)
     fig.tight_layout()
     _save(fig, os.path.join(output_dir, "gap_trajectory_ci.png"))
 
@@ -291,6 +299,7 @@ def plot_tokenizer_analysis(
     gaps_df: pd.DataFrame,
     output_dir: str,
     num_layers: int = 28,
+    model_name: str = "",
 ) -> None:
     _setup()
     cats = [c for c in CATS_KO if c in tok_df["subcategory_ko"].unique()]
@@ -342,7 +351,7 @@ def plot_tokenizer_analysis(
     ax_c = fig.add_subplot(gs[0, 2])
     amp_data = [tok_df[tok_df["subcategory_ko"] == c]["amplification_ratio"].dropna().values
                 for c in cats]
-    bp = ax_c.boxplot(amp_data, patch_artist=True, labels=[_label(c) for c in cats],
+    bp = ax_c.boxplot(amp_data, patch_artist=True,
                       widths=0.55, showfliers=False)
     for patch, color in zip(bp["boxes"], PALETTE):
         patch.set_facecolor(color)
@@ -355,7 +364,7 @@ def plot_tokenizer_analysis(
     # ── Panel D: token Jaccard similarity by category ─────────────────────────
     ax_d = fig.add_subplot(gs[1, 0])
     jac_data = [tok_df[tok_df["subcategory_ko"] == c]["token_jaccard"].values for c in cats]
-    bpj = ax_d.boxplot(jac_data, patch_artist=True, labels=[_label(c) for c in cats],
+    bpj = ax_d.boxplot(jac_data, patch_artist=True,
                        widths=0.55, showfliers=False)
     for patch, color in zip(bpj["boxes"], PALETTE):
         patch.set_facecolor(color)
@@ -396,7 +405,7 @@ def plot_tokenizer_analysis(
     ax_f.set_title("F. Char-level change → hidden gap")
     ax_f.legend(fontsize=7)
 
-    fig.suptitle("Tokenizer Deep-Dive Analysis  (Qwen3-1.7B)", fontsize=14, y=1.01)
+    fig.suptitle(_title("Tokenizer Deep-Dive Analysis", model_name), fontsize=14, y=1.01)
     _save(fig, os.path.join(output_dir, "tokenizer_analysis_overview.png"))
 
 
@@ -726,15 +735,16 @@ def generate_all_advanced_plots(
     attn_summary: Optional[pd.DataFrame] = None,
 ) -> None:
     os.makedirs(output_dir, exist_ok=True)
+    model_name = str(sample_df["model_name"].iloc[0]) if "model_name" in sample_df.columns else ""
 
     for rep in ["span_mean", "span_last"]:
         plot_heatmap_layer_category(layer_df, output_dir, rep, num_layers)
 
-    plot_gap_trajectory_ci(layer_df, output_dir, num_layers=num_layers)
+    plot_gap_trajectory_ci(layer_df, output_dir, num_layers=num_layers, model_name=model_name)
     plot_convergence_delta_heatmap(layer_df, output_dir, num_layers=num_layers)
     plot_violin_last_layer(gaps_df, output_dir, num_layers)
     plot_convergence_grouped_bar(sample_df, output_dir)
-    plot_tokenizer_analysis(tok_df, gaps_df, output_dir, num_layers)
+    plot_tokenizer_analysis(tok_df, gaps_df, output_dir, num_layers, model_name)
 
     if attn_summary is not None and len(attn_summary) > 0:
         plot_attention_entropy_heatmap(attn_summary, output_dir, num_layers)

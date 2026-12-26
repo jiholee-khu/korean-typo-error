@@ -1,5 +1,5 @@
 """후속 3(영어) 분석.  python -m src.analyze_english
-→ outputs/english_tests.csv, english_recovery.csv, english_retrieval.csv, english_retrieval_tests.csv, plots/fig6, fig7"""
+→ outputs/english_tests.csv, english_recovery.csv, english_retrieval.csv, english_retrieval_tests.csv, plots/fig6_english.png"""
 import argparse
 import os
 
@@ -95,13 +95,13 @@ def main():
         print(x.round(3).to_string(index=False), "\n")
     print(ret.pivot_table(index="measure", columns="model", values="rate", aggfunc="max").round(3))
 
-    figs(r, ret, ms, f"{a.out}/plots")
+    fig(r, ms, f"{a.out}/plots")
 
 
-def figs(r, ret, ms, plots):
+def fig(r, ms, plots):
     from .analyze_lexicality import NAMES
     from .explore import INK, MUTED, grid, plt
-    # fig6: 겹침 이득, 한국어(후속 2) 옆에 영어
+    # 겹침 이득, 한국어(후속 2) 옆에 영어
     ko = pd.read_csv("outputs/lexicality_recovery.csv")
     rows = (("nonword1", "#00b894", "Typo (non-word)"), ("neighbor", "#f2a600", "Real word"),
             ("neighbor_split", "#257de0", "Real word, cut into pieces like the typo"))
@@ -124,26 +124,6 @@ def figs(r, ret, ms, plots):
                 fontsize=8, color=MUTED, y=-.06)
     f.legend(*axes[1].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .97), ncol=3, frameon=False, fontsize=8)
     f.savefig(f"{plots}/fig6_english.png")
-    plt.close(f)
-
-    # fig7: 레이어별 식별률
-    lines = (("correct spelling, split (out of context)", "#257de0", "Correct word cut into pieces -> itself"),
-             ("original (in context)", "#00b894", "Typo -> original word (fits the context)"),
-             ("original (out of context)", "#8a8a8a", "Typo -> original word (does not fit the context)"),
-             ("other word, same distance", "#f2a600", "Typo -> another word, also one letter away"))
-    f, axes = plt.subplots(1, len(ms), figsize=(2.5 * len(ms) + .6, 2.5), sharey=True)
-    for ax, m in zip(np.atleast_1d(axes), ms):
-        for k, col, lab in lines:
-            d = ret[(ret.model == m) & (ret.measure == k)].sort_values("layer")
-            ax.plot(d.layer, 100 * d.rate, color=col, lw=2, label=lab)
-        ax.set_title(NAMES[m])
-        ax.set_ylim(0)
-        ax.set_xlabel("Layer")
-        grid(ax, "y")
-    np.atleast_1d(axes)[0].set_ylabel("Nearest token in the\nwhole vocabulary (% of words)")
-    f.legend(*np.atleast_1d(axes)[0].get_legend_handles_labels(), loc="lower center", bbox_to_anchor=(.5, .98), ncol=2,
-             frameon=False, fontsize=8)
-    f.savefig(f"{plots}/fig7_retrieval.png")
     plt.close(f)
 
 
