@@ -39,3 +39,13 @@ def test_usable():
     assert usable(t, t.index("대부분의"), "대부분의")
     assert not usable(t, 0, "그는")
     assert not usable(t.replace(" 대부분의", " (대부분의"), t.index("대부분의") + 1, "대부분의")
+
+
+@pytest.mark.parametrize("typo,word,lang,why", [
+    ("가써", "가서", "ko", "substitution, sounds alike"), ("재료가", "제료가", "ko", "substitution, sounds alike"),
+    ("롼경에서는", "환경에서는", "ko", "substitution, neighbouring key"), ("고폐", "개폐", "ko", "substitution, other"),
+    ("wirh", "with", "en", "substitution, neighbouring key"), ("seperate", "separate", "en", "substitution, sounds alike"),
+    ("wizh", "with", "en", "substitution, other"), ("curretly", "currently", "en", "omission")])
+def test_cause(typo, word, lang, why):
+    from src.posthoc_real import cause
+    assert cause(typo, word, lang) == why

@@ -1,0 +1,17 @@
+lang,model,cond,benefit,lo,hi
+ko,qwen3_1_7b_base,real,0.6887,0.6531,0.7216
+ko,qwen3_1_7b_base,synth,0.6349,0.6016,0.6657
+ko,qwen3_8b_base,real,0.7255,0.6959,0.7539
+ko,qwen3_8b_base,synth,0.6484,0.6147,0.6808
+ko,kanana_2_1b,real,0.8402,0.8163,0.8624
+ko,kanana_2_1b,synth,0.7232,0.6916,0.7531
+ko,kanana_8b,real,0.8649,0.8442,0.8838
+ko,kanana_8b,synth,0.7419,0.7127,0.7697
+en,qwen3_1_7b_base,real,0.8013,0.777,0.8242
+en,qwen3_1_7b_base,synth,0.6726,0.6392,0.7055
+en,qwen3_8b_base,real,0.8347,0.8095,0.858
+en,qwen3_8b_base,synth,0.7461,0.7167,0.7747
+en,kanana_2_1b,real,0.8114,0.7865,0.835
+en,kanana_2_1b,synth,0.6695,0.6342,0.7029
+en,kanana_8b,real,0.8594,0.8387,0.8779
+en,kanana_8b,synth,0.7512,0.7206,0.7805

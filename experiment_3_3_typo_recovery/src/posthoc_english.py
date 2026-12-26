@@ -60,6 +60,16 @@ def main():
             add(f"split words, {lab}", m, d.pivot(index="id", columns="cond", values=v).loc[ids, CS].to_numpy())
             k = pd.read_csv(f"{KO}/{m}/behavior.csv").pivot(index="id", columns="cond", values=v)[C]
             add(f"Korean, {lab}", m, k.to_numpy())
+    # 첫 글자 효과가 오타 쪽에서 오는가, 비교 대상인 실제 단어 쪽에서 오는가: 위치별 겹침 이득
+    rng = np.random.default_rng(13)
+    first = it.slot1.map(lambda x: x[0] == 0)
+    for m in MODELS:
+        K = pd.read_csv(f"{EN}/{m}/behavior.csv").pivot(index="id", columns="cond", values="kl")[CS]
+        for lab, q in (("first", first), ("later", ~first)):
+            X = K[q.loc[K.index]].to_numpy()
+            o, b = ratios(X.sum(0)), ratios(rng.multinomial(len(X), np.full(len(X), 1 / len(X)), size=B) @ X)
+            for i, who in enumerate(("typo", "real word (split)")):
+                rows.append({"check": f"overlap benefit of the {who}, {lab} letter", "model": m, "n": len(X), **summary(o[i], b[i])})
     t = pd.DataFrame(rows)
     e = pd.read_csv("outputs/english_tests.csv")
     e = e[e.test == "secondary: delta English (split) - Korean"].drop(columns=["test", "p_holm", "verdict"])
